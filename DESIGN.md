@@ -125,7 +125,7 @@ La identidad Fachada abierta se expresa mediante planos de Midnight y Structural
 
 El sistema utiliza esquinas casi rectas, iconos de trazo fino y profundidad concentrada en las imágenes y los elementos flotantes. El movimiento acompaña el acceso a contenido o confirma una interacción. Las entradas de título y los desplazamientos de imágenes respetan movimiento reducido; el contenido permanece visible sin depender de la animación.
 
-Estado de esta captura: implementación de demostración extraída del CSS y los componentes, con revisión visual posterior pendiente y sin aprobación atribuida a los socios. Los colores auxiliares describen la interfaz existente. Las rampas tonales del sidecar son muestras derivadas para el visor, no nuevas tintas autorizadas ni cambios aplicados al sitio.
+Estado: demostración con refinamientos solicitados por el usuario para revisión de los socios. Esta documentación no atribuye aprobación definitiva ni verificación en dispositivos reales. Los colores auxiliares describen la interfaz existente. Las rampas tonales del sidecar son muestras derivadas para el visor, no nuevas tintas autorizadas.
 
 **Key Characteristics:**
 
@@ -135,7 +135,7 @@ Estado de esta captura: implementación de demostración extraída del CSS y los
 - Acciones Burgundy y foco visible que cambia según el fondo.
 - Composición adaptable con controles nativos y movimiento reducido.
 
-La autoridad visual es el manual y el contrato existente de la superficie. La extracción utiliza `src/styles/global.css`, los componentes Astro y `src/scripts/main.js`. No sustituye la revisión del resultado renderizado.
+La autoridad visual es el manual, las correcciones del usuario y el contrato de la superficie. `src/styles/global.css` conserva los estilos base; `src/styles/themes.css` aplica los roles semánticos de ambos temas. Los componentes Astro y los módulos de interacción completan el sistema. Los fragmentos del sidecar y los tokens iniciales describen las primitivas; las superficies de la aplicación se resuelven según el tema. La documentación no sustituye la revisión del resultado renderizado.
 
 ## Colors
 
@@ -143,8 +143,8 @@ Los azules estructurales y los neutros minerales sostienen la interfaz; Burgundy
 
 ### Primary
 
-- **Structural Blue** (`colors.blue`): inicio del cuestionario, barras de video y progreso seleccionado.
-- **Midnight** (`colors.midnight`): fondo oscuro, cabecera y menú; también texto de los campos claros.
+- **Structural Blue** (`colors.blue`): superficies elevadas y cuestionario inicial en modo oscuro.
+- **Midnight** (`colors.midnight`): fondo oscuro y contraste de los campos fotográficos; también texto del tema claro.
 
 ### Secondary
 
@@ -157,7 +157,25 @@ Los azules estructurales y los neutros minerales sostienen la interfaz; Burgundy
 - **White e Ink** (`colors.white`, `colors.ink`): fondo de campos y texto en superficies claras.
 - **Texto secundario** (`colors.muted-dark`, `colors.muted-light`): explicaciones de menor jerarquía según el tema.
 - **Separadores** (`colors.line-dark`, `colors.line-light`): bordes translúcidos; algunos paneles locales ajustan su opacidad.
-- **Midnight del pie** (`colors.footer-midnight`): campo continuo del footer.
+- **Midnight del pie** (`colors.footer-midnight`): campo continuo del footer en modo oscuro; el claro utiliza Limestone.
+
+### Global themes
+
+El tema inicial sigue `prefers-color-scheme`. El botón de la cabecera permite cambiar entre claro y oscuro en todas las páginas; ninguna categoría impone un modo. El arranque del tema se ejecuta antes de mostrar el contenido. Las fotografías y los videos conservan su color original y su capa de contraste.
+
+| Rol | Claro | Oscuro |
+|---|---|---|
+| Fondo de página | Ivory `#f4f1ea` | Midnight `#0e2233` |
+| Superficie | White `#fff` | `#183449` |
+| Superficie elevada | `#ece5d9` | Structural Blue `#284f6b` |
+| Superficie alterna | `#e7ded0` | `#142d41` |
+| Texto principal | Midnight `#0e2233` | Ivory `#f4f1ea` |
+| Texto secundario | `#526373` | `#b7c7d2` |
+| Pie | Limestone `#d8cbb7` | `#091c2b` |
+
+Los roles se expresan mediante variables como `--page-bg`, `--surface`, `--text`, `--text-muted`, `--control-border` y `--focus`. Los formularios, diálogos, menús y avisos usan esos roles. El cuestionario de portada es Ivory en claro y Structural Blue en oscuro. Burgundy conserva la acción principal en ambos modos.
+
+Dos tonos auxiliares del refinamiento tienen una función local: `#d3dee6` es el texto de apoyo sobre el fondo fotográfico de las portadas de categoría; `#8395a0` separa las opciones y los bordes del formulario inicial sobre su superficie clara. Sus usos pertenecen a esas parejas de texto o borde y fondo.
 
 **The The Brand Palette Rule Rule.** Conserve los cinco colores de marca y los auxiliares de lectura existentes. No añada un acento naranja ni recoloree el logotipo.
 
@@ -167,7 +185,7 @@ Los azules estructurales y los neutros minerales sostienen la interfaz; Burgundy
 
 **Body Font:** Inter, con respaldo Arial y sans-serif. Las fuentes locales utilizan `font-display: swap`.
 
-Los títulos son condensados y compactos; los párrafos se alinean a la izquierda. El código utiliza Inter 400 para lectura, 500 en etiquetas y enlaces, y 600 en algunos controles. Este último peso describe la implementación, no una revisión del manual.
+Los títulos son condensados y compactos. Los párrafos de lectura se alinean a la izquierda; las dos entradas de categoría de Inicio centran su contenido. El código utiliza Inter 400 para lectura, 500 en etiquetas y enlaces, y 600 en algunos controles. Este último peso describe la implementación, no una revisión del manual.
 
 ### Hierarchy
 
@@ -179,7 +197,23 @@ Los títulos son condensados y compactos; los párrafos se alinean a la izquierd
 - **Action:** `typography.action`, botón principal.
 - **Lead:** `typography.lead`, frases de entrada.
 
-La portada tiene una variación propia (`clamp(4rem,7.3vw,6rem)`, interlineado .93), con regla móvil (`clamp(63px,15.4vw,88px)`). Estas medidas no se aplican a todos los títulos. El texto de entrada de los campos conserva (16px); etiquetas y textos auxiliares pueden ser menores.
+Inicio conserva el interlineado .93 y el límite de (96px) de escritorio; el tema aplica `clamp(58px,15vw,78px)` en móvil. Las portadas de categoría utilizan `clamp(64px,7.5vw,96px)` con interlineado .95 y `clamp(54px,13vw,78px)` en móvil. Estas medidas son variantes de esos heroes. El texto de entrada de los campos conserva (16px); etiquetas y textos auxiliares pueden ser menores.
+
+### Refinement type steps
+
+La escala principal conserva sus primitivas. Los temas y componentes del refinamiento utilizan estos tamaños locales:
+
+| Tamaño en px | Uso |
+|---|---|
+| 9 | Descriptor CONSTRUCTION únicamente en la cabecera más estrecha |
+| 11 | Referencia de licencia y metadatos |
+| 13 | Etiquetas y textos auxiliares |
+| 15 | Texto de apoyo de las portadas y cuerpo de algunos bloques |
+| 23, 24 | Entradas de texto sobre los heroes |
+| 30, 32, 34, 36 | Encabezados editoriales, servicios y nombres de fundadores según componente y ancho |
+| 46, 64, 78, 96 | Límites fluidos de títulos de servicios y heroes |
+
+Estos valores describen los pasos utilizados en `themes.css` y sus componentes; el descriptor de 9px no se aplica a párrafos ni a campos del cuestionario.
 
 **The The Two-Family Rule Rule.** Use Barlow para los títulos e Inter para lectura y controles. El nombre Barlow del CSS carga el archivo de Barlow Condensed; no lo sustituya por otra familia.
 
@@ -187,14 +221,14 @@ La portada tiene una variación propia (`clamp(4rem,7.3vw,6rem)`, interlineado .
 
 El contenedor compartido combina un máximo de (1320px) con márgenes fluidos definidos por `spacing.gutter`. La separación vertical repetida corresponde a `spacing.section`. Hasta (650px) se utilizan sus variantes móviles.
 
-Los pares de texto usan dos columnas; los sectores comerciales forman una cuadrícula de tres. La portada tiene una composición propia: texto y comienzo de consulta, seguidos de entradas fotográficas en proporción (3:2). Esa composición pertenece a la portada y no se convierte en una regla para todas las páginas.
+Los pares de texto usan dos columnas; los sectores comerciales y las entradas fotográficas residenciales forman cuadrículas de tres. Inicio combina texto y comienzo de consulta, seguidos de dos entradas fotográficas del mismo ancho y altura (50/50). La prioridad del negocio sigue siendo 60% comercial y 40% residencial; no determina las dimensiones de esos paneles.
 
-- **Desde 1500px:** alineación de las entradas fotográficas con el contenedor.
-- **Hasta 1100px:** separaciones menores y cabecera y cuestionario más compactos.
-- **Hasta 900px:** diálogo de navegación en lugar del menú horizontal y su CTA; cuestionario en una columna.
-- **Hasta 650px:** contenido, sectores y campos apilados; la descripción de servicio pasa debajo del nombre y conserva la flecha al lado.
+- **Hasta 1100px:** separaciones menores, cabecera más compacta y diálogo de navegación en lugar del menú horizontal y su CTA.
+- **Hasta 900px:** filas fotográficas más compactas y pie en dos columnas, con contacto junto a la marca.
+- **Hasta 650px:** contenido, entradas fotográficas y campos apilados; las filas de servicio con imagen colocan la foto sobre el texto y la flecha.
+- **Hasta 360px:** símbolo y descriptor de cabecera más compactos, conservando CONSTRUCTION.
 
-La cabecera mide (112px) en escritorio, (80px) hasta 900px y (74px) hasta 650px. El footer pasa de cuatro columnas a tres y luego dos. Las capas flotantes respetan el espacio seguro inferior. El desplazamiento reserva (100px) al pie y (300px) con el aviso de cookies visible.
+La cabecera fija mide (104px) en escritorio, (88px) hasta 1100px y (80px) hasta 650px, más el área segura superior. Al desplazarse se compacta a (80px), o (72px) en móvil. El pie pasa de cuatro columnas a una distribución con contacto cerca de la marca; en móvil, contacto aparece debajo de los datos de la empresa. Las capas flotantes y el desplazamiento reservan espacio para la cabecera, el área segura y el aviso de cookies.
 
 ## Elevation & Depth
 
@@ -222,37 +256,47 @@ El foco utiliza contorno de (3px), separado (5px): Limestone sobre oscuro y Burg
 
 ### Navigation and identity
 
-La navegación horizontal marca la página actual con una línea Burgundy. En la portada, la cabecera es transparente y absoluta sobre el video desde el borde superior, sin rectángulo sólido ni separador inferior. El sombreado superior del film mantiene el contraste del logo y los enlaces. Las otras páginas conservan sus cabeceras. El menú móvil es un diálogo lateral Midnight con nombre accesible, enlaces Barlow, cierre y teléfono. Su comportamiento nativo y apoyo JavaScript permiten cerrar y restaurar el foco; queda pendiente la verificación visual y de teclado.
+La navegación horizontal marca la página actual con una línea Burgundy. La cabecera es fija en todas las páginas. Al inicio de Home, Comercial y Residencial queda transparente sobre el video desde el borde superior, sin rectángulo sólido ni separador inferior; el sombreado del film mantiene el contraste. Al desplazarse, toma la superficie del tema. Las páginas de lectura utilizan esa superficie desde el inicio. El menú móvil es un diálogo lateral del tema activo con nombre accesible, enlaces Barlow, cierre y teléfono. El botón de tema permanece en la cabecera.
 
-La firma horizontal oficial mide (240px) en cabecera de escritorio, menú y pie. Hasta (900px), la cabecera utiliza el monograma completo oficial de (64 × 64px), oscuro o Ivory según el fondo. Se conservan los mínimos del manual: (240px) para la horizontal y (48px) para el monograma completo. No se utiliza el corte Small a ese tamaño. La comprobación del espacio de protección (1 X desde la tinta visible) sobre el resultado renderizado sigue pendiente.
+La cabecera combina el símbolo oficial de Fachada abierta con el descriptor CONSTRUCTION en todos los anchos. El símbolo mide (78px) en escritorio, (64px) en navegación compacta, (54px) en móvil y (48px) hasta 360px; al desplazarse se reduce donde corresponde. La variante Ivory se mantiene sobre video y superficies oscuras; la oscura corresponde a superficies claras. El menú y el pie conservan las firmas SVG oficiales. Se mantienen las formas originales del símbolo y el mínimo de (48px), sin sustituirlo por el corte Small.
 
 ### Service rows and catalog filters
 
-La fila enlaza nombre, explicación y flecha mediante separadores, sin sombra. El nombre responde al hover con Limestone en oscuro y Burgundy en claro. La presentación móvil reorganiza los elementos sin eliminar la explicación.
+La fila enlaza nombre, explicación y flecha mediante separadores, sin sombra. `ServiceList` admite `visual`, que añade una fotografía del catálogo y agrupa nombre y explicación; Inicio utiliza esta variante en sus tres servicios destacados. En móvil, la fotografía queda encima y la flecha acompaña al texto. La lista habitual conserva su estructura para el catálogo y los servicios relacionados.
 
 Los filtros tienen contorno y baja curvatura. La selección invierte a Ivory con texto Midnight y se comunica con `aria-pressed`. Los fragmentos del sidecar muestran sus estados; el filtrado y el recuento pertenecen al comportamiento de la aplicación.
 
 ### Inquiry fields and category choices
 
-El panel Ivory organiza tres pasos con títulos que reciben el foco y progreso circular. Los campos son blancos, con borde gris y etiqueta superior. Los errores se agrupan en un bloque Burgundy; los campos afectados reciben `aria-invalid`, sin inventar otro borde de error.
+El panel del cuestionario sigue la superficie del tema y organiza tres pasos con títulos que reciben el foco y progreso circular. Los campos utilizan `--field-bg`, borde de control y etiqueta superior. Los errores se agrupan con el color semántico de error; los campos afectados reciben `aria-invalid`.
 
-Las categorías utilizan radios nativos. Su selección aplica un campo azul grisáceo local y borde Structural Blue. Las casillas de privacidad y marketing comienzan sin seleccionar. El recorrido pertenece al demo y no realiza envíos.
+Las categorías utilizan radios nativos y su selección aplica la superficie elevada del tema. Other/Otro es una opción compartida al final de la lista de servicios. Las casillas de privacidad y marketing comienzan sin seleccionar. El recorrido pertenece al demo y no realiza envíos.
 
-El primer paso de la portada conserva su superficie Structural Blue, con un ancho de escritorio de (430px) y padding de (32px). La región “Southwest Florida” se sitúa debajo del cuadro del cuestionario. El ancho y los espacios se ajustan en pantallas estrechas; el formulario se apila debajo del eslogan en móvil.
+El primer paso de la portada tiene un ancho de escritorio de (430px) y padding de (32px), con superficie Ivory en claro y Structural Blue en oscuro. La región “Southwest Florida” se sitúa debajo del cuadro del cuestionario. El ancho y los espacios se ajustan en pantallas estrechas; el formulario se apila debajo del eslogan en móvil.
 
 ### Films and floating layers
 
-Las dos películas de categoría tienen una barra Structural Blue y un control con etiqueta dinámica de reproducir o pausar, sin `aria-pressed`. La portada incorpora un tercer timelapse comercial independiente, en una superficie de mayor altura con recorte `cover`, capa Midnight de contraste y control de reproducción abajo a la izquierda. El film se extiende detrás de la cabecera transparente. Su altura y el espacio superior del contenido incluyen la altura de navegación para que el eslogan y el cuestionario no queden ocultos. El script considera visibilidad, ahorro de datos y movimiento reducido para la reproducción automática; conserva el control explícito del usuario. Las películas de categoría utilizan `object-fit: contain` en móvil; el fondo de portada conserva `cover`.
+Los tres videos abren Home, Comercial y Residencial como fondos a sangre desde el borde superior, con `cover` y una capa de contraste. Los dos films de categoría se conservan como archivos y ahora quedan detrás de sus títulos y CTA. No tienen controles visibles, banners de película ni sección de reproducción separada. El espacio superior del contenido incluye la altura de navegación para que la cabecera fija no oculte los textos. `data-ambient-section` y `data-ambient-video` identifican los fondos; el controlador considera visibilidad, ahorro de datos y movimiento reducido antes de cargar o reproducirlos.
 
 Las entradas Comercial y Residencial comparten ancho, altura, padding y alineación central. La fila usa dos columnas iguales (50/50); en móvil se apila y mantiene la misma altura para ambos paneles. El 60/40 corresponde a la prioridad comercial del negocio, no a las dimensiones de estas entradas. Los textos aprobados y los enlaces a cada categoría permanecen.
 
-El grupo de contacto flota a la derecha y se ensancha en móvil. Se oculta mientras aparece el aviso de cookies. Aviso y preferencias comparten superficie Ivory, botones principales y secundarios y un acceso posterior para cambiar la decisión.
+El grupo de contacto flota a la derecha y se ensancha en móvil. Se oculta mientras aparece el aviso de cookies o se edita un campo. Aviso y preferencias siguen la superficie del tema. El diálogo tiene tres casillas editables inicialmente desmarcadas y botones Aceptar todas y Guardar mis preferencias. Necesarias solo autoriza recordar preferencias en el dispositivo; el sitio y el cuestionario funcionan sin marcarla. Solo se persiste `accp-demo-preferences-v2` cuando esa casilla está aceptada. Al rechazarla se elimina la persistencia y las elecciones quedan en memoria de la página; el registro anterior v1 se retira. Analítica y marketing no activan seguimiento en la demo.
+
+### About and declarations
+
+Sobre ACCP combina dos fotografías de obra con bloques separados de fundadores e historia. Christopher Chipelo figura como presidente y Aaron T. Phillips como vicepresidente. La constitución de ACCP en Florida el 1 de febrero de 2023 permanece separada de la trayectoria anterior de los socios; las fotos no se presentan como retratos identificados de ellos.
+
+`License.astro` presenta la referencia `CGC1535015` con etiqueta bilingüe y enlace oficial de DBPR. Se sitúa debajo de la región en Inicio y en la introducción de Sobre ACCP. Su presentación no añade estado activo ni vencimiento; el alcance de la comprobación consta en `ASSET-PROVENANCE.md`.
+
+El sello BBB original enlaza al perfil oficial; la calificación A+ y la acreditación desde el 30 de octubre de 2024 aparecen como texto separado. Su procedencia y la comprobación del 30 de noviembre de 2026 están en `ASSET-PROVENANCE.md` y el registro local `qa/founders-trust-evidence.md`.
+
+Declaraciones/Declarations reúne los avisos de IA, medios conceptuales y funcionamiento demostrativo del cuestionario. Su enlace en el pie sigue a Configurar cookies/Cookie settings. El párrafo extenso de aviso ya no ocupa todas las páginas.
 
 ### Motion
 
 Web Animations API e IntersectionObserver ejecutan las entradas de título con duración de (720ms) y escalonamiento de (90ms) por línea. En la portada, cada una de las dos líneas interiores (`data-line`) tiene un envoltorio (`line-mask`) con `overflow: hidden`; la línea se desplaza desde (100px) dentro de esa máscara. Los demás encabezados utilizan (28px). Los bloques que entran después de cargar utilizan (24px); los ya visibles no reciben ese efecto. Las imágenes responden al hover con escala (1.04).
 
-Los fondos de Comercial y Residencial alternan tres imágenes por categoría con una disolvencia de (1000ms), a intervalos de (6000ms) en ambos paneles. Los textos no se desplazan ni cambian con la imagen. Las flechas de imagen anterior y siguiente son botones nativos separados del enlace de navegación; no hay botón de pausa en los carruseles. El puntero sobre un panel no suspende la rotación; el foco visible de teclado puede suspenderla mientras se opera el control. Solo se muestra una nueva foto después de cargarla. El video y las secuencias automáticas se detienen fuera de pantalla o con la pestaña oculta. Las preferencias de movimiento reducido y ahorro de datos desactivan la rotación automática; las flechas permiten cambiar de imagen manualmente. El hero conserva su control de reproducir o pausar.
+Los fondos de Comercial y Residencial alternan tres imágenes por categoría con una disolvencia de (1000ms), a intervalos de (6000ms) en ambos paneles. Los textos no se desplazan ni cambian con la imagen. Las flechas de imagen anterior y siguiente son botones nativos separados del enlace de navegación; no hay botón de pausa en los carruseles. El puntero sobre un panel no suspende la rotación; el foco visible de teclado puede suspenderla mientras se opera el control. Solo se muestra una nueva foto después de cargarla. Los tres films ambientales y las secuencias automáticas se detienen fuera de pantalla o con la pestaña oculta. Las preferencias de movimiento reducido y ahorro de datos desactivan la reproducción y rotación automáticas; los films conservan el póster y las flechas de los carruseles permiten cambiar de imagen manualmente.
 
 Con movimiento reducido se omiten las entradas JavaScript, se neutraliza el movimiento de imagen y se reducen las transiciones CSS. El contenido permanece visible sin estas APIs. `extensions.motion` conserva curvas y duraciones; esta documentación no atribuye una biblioteca React al código actual.
 
@@ -261,10 +305,11 @@ Con movimiento reducido se omiten las entradas JavaScript, se neutraliza el movi
 ### Do:
 
 - Do conserve los SVG oficiales de Fachada abierta y el literal Build with Precision.
-- Do mantenga la firma horizontal a 240 px y el monograma completo móvil a 64 px, con el espacio de protección de la marca.
+- Do conserve CONSTRUCTION en la cabecera a cualquier ancho, el símbolo oficial con su mínimo de 48 px y las firmas SVG de menú y pie.
 - Do conserve las parejas de texto/fondo y el foco visible en superficies claras y oscuras.
 - Do compruebe ambas lenguas en los mismos anchos, sin recortar títulos o etiquetas.
-- Do conserve los controles de reproducción de los videos, las flechas de los carruseles y el comportamiento de movimiento reducido.
+- Do mantenga los tres fondos de video sin controles visibles, las flechas de los carruseles y el comportamiento de movimiento reducido.
+- Do aplique los temas globales mediante roles semánticos y persista preferencias solo con Necesarias aceptada.
 - Do diferencie imágenes conceptuales de obras documentadas en el contenido que las acompaña.
 
 ### Don't:

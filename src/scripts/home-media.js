@@ -42,85 +42,37 @@ const localUrl = (value) => {
   }
 };
 
-/* Hero timelapse */
-function initHero(section) {
-  const video = $('video[data-hero-video]', section);
+/* Silent cinematic backgrounds: no player chrome, no separate film banner. */
+function initAmbient(section) {
+  const video = $('video[data-ambient-video]', section);
   const url = video && localUrl(video.dataset.src);
-  if (!video || !url) return; // poster stays as the static image
-  const button = $('button[data-hero-toggle]', section);
-  const label = button && $('[data-video-label]', button);
-  const playIcon = button && $('[data-play-icon]', button);
-  const pauseIcon = button && $('[data-pause-icon]', button);
-  let intent = 'auto'; // 'auto' | 'play' | 'pause'
-  let inView = !hasObserver; // without an observer only explicit play is possible
-  let autoView = false;
+  if (!video || !url) return;
+  let inView = !hasObserver;
   let loaded = false;
   let failed = false;
-  let attempt = 0;
-
-  video.autoplay = false;
   video.muted = true;
+  video.loop = true;
   video.playsInline = true;
-
-  const playing = () => !failed && !video.paused && !video.ended;
-  const sync = () => {
-    if (!button) return;
-    const on = playing();
-    const text = on ? t('Pause background video', 'Pausar video de fondo') : t('Play background video', 'Reproducir video de fondo');
-    if (label) label.textContent = text;
-    if (!label || button.hasAttribute('aria-label')) button.setAttribute('aria-label', text);
-    if (playIcon) playIcon.hidden = on;
-    if (pauseIcon) pauseIcon.hidden = !on;
-  };
-  const pause = () => {
-    attempt += 1; // invalidates any pending play rejection
-    if (!video.paused) video.pause();
-  };
-  const play = () => {
-    if (!video.paused) return;
-    const id = ++attempt;
-    let result;
-    try {
-      if (!loaded) {
-        loaded = true;
-        video.src = url;
-        video.load();
-      }
-      result = video.play();
-    } catch {
-      sync();
-      return;
-    }
-    if (result && typeof result.catch === 'function') result.catch(() => {
-      if (id !== attempt) return;
-      if (!video.paused) video.pause(); // some failures reject without reverting `paused`
-      sync();
-    });
-  };
-  const fail = () => {
-    failed = true;
-    pause();
-    sync();
-    if (button) button.hidden = true; // poster is left untouched
-  };
+  const wanted = () => !failed && inView && pageVisible() && motionAllowed();
+  const pause = () => { if (!video.paused) video.pause(); };
   const update = () => {
-    if (failed) return;
-    const wanted = pageVisible() && (intent === 'play' ? inView : intent === 'auto' && autoView && motionAllowed());
-    if (wanted) play(); else pause();
+    if (!wanted()) { pause(); return; }
+    if (!loaded) { loaded = true; video.src = url; video.load(); }
+    if (!video.paused) return;
+    try {
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+    } catch { /* keep the poster if the browser cannot autoplay */ }
   };
-
-  ['play', 'pause', 'ended'].forEach((type) => video.addEventListener(type, sync));
-  video.addEventListener('error', () => { if (loaded) fail(); });
-  if (button) button.addEventListener('click', () => {
-    if (failed) return;
-    if (playing()) intent = 'pause';
-    else { intent = 'play'; inView = true; } // the button is on screen when pressed; the observer corrects later
-    update();
-  });
-  observe(section, (intersecting, visible) => { inView = intersecting; autoView = visible; update(); });
-  onEnvironment(update, () => { if (!motionAllowed() && intent === 'play') intent = 'auto'; });
-  sync();
-  if (button) { button.type = 'button'; button.hidden = false; }
+  video.addEventListener('error', () => { if (loaded) { failed = true; pause(); } });
+  video.addEventListener('play', () => { if (!wanted()) pause(); });
+  video.addEventListener('canplay', update);
+  observe(section, (intersecting, visible) => { inView = visible; update(); });
+  onEnvironment(update);
+  // A browser may require the visitor's first interaction before autoplay.
+  document.addEventListener('pointerdown', update, { once: true, passive: true });
+  document.addEventListener('keydown', update, { once: true });
+  update();
 }
 
 /* Pathway image rotation */
@@ -271,6 +223,6 @@ export function initHomeMedia() {
     wired.add(el);
     try { init(el); } catch (error) { console.error(`ACCP: ${name} failed to start`, error); }
   };
-  $$('section[data-hero-film]', document).forEach((el) => run('hero film', el, initHero));
+  $$('section[data-ambient-section]', document).forEach((el) => run('ambient film', el, initAmbient));
   $$('article[data-pathway-carousel]', document).forEach((el) => run('pathway carousel', el, initCarousel));
 }

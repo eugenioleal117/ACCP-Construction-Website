@@ -1,8 +1,9 @@
 import { initHomeMedia } from './home-media.js';
+import { initPreferences } from './preferences.js';
 
 // ACCP design demonstration: client-side behavior.
 // No network requests, analytics or personal-data persistence. Only cookie
-// preferences are stored, under a single localStorage key.
+// and display preferences persist only after Necessary is explicitly selected.
 
 const body = document.body;
 const lang = body && body.dataset.lang === 'es' ? 'es' : 'en';
@@ -84,70 +85,23 @@ function initMobileNav() {
   $$('[data-close-menu]', nav).forEach((button) => button.addEventListener('click', () => closeDialog(nav)));
 }
 
-/* Cookie preferences */
-const CONSENT_KEY = 'accp-demo-consent-v1';
-let sessionConsent = null; // used only when storage is unavailable
-
-function validConsent(value) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  const { version, analytics, marketing, updatedAt } = value;
-  if (version !== 1 || typeof analytics !== 'boolean' || typeof marketing !== 'boolean') return null;
-  if (typeof updatedAt !== 'string' || updatedAt.length > 40 || Number.isNaN(Date.parse(updatedAt))) return null;
-  return { version: 1, analytics, marketing, updatedAt };
-}
-
-function readConsent() {
-  try {
-    const raw = window.localStorage.getItem(CONSENT_KEY);
-    if (raw === null || raw.length > 500) return sessionConsent;
-    return validConsent(JSON.parse(raw)) || sessionConsent;
-  } catch {
-    return sessionConsent;
-  }
-}
-
-function saveConsent(analytics, marketing) {
-  const record = { version: 1, analytics: analytics === true, marketing: marketing === true, updatedAt: new Date().toISOString() };
-  sessionConsent = record;
-  try { window.localStorage.setItem(CONSENT_KEY, JSON.stringify(record)); } catch { /* keep for this page only */ }
-  return record;
-}
-
+/* Display and cookie preferences */
 function initCookies() {
-  const banner = document.getElementById('cookie-banner');
-  const dialog = document.getElementById('cookie-dialog');
-  const analytics = document.getElementById('consent-analytics');
-  const marketing = document.getElementById('consent-marketing');
-  const footerSettings = () => $('.site-footer [data-cookie-settings]');
-  // Necessary preferences are always active; optional categories never load anything in this preview.
-  const hideBanner = () => {
-    if (!banner) return;
-    const hadFocus = banner.contains(document.activeElement);
-    banner.hidden = true;
-    const target = footerSettings();
-    if (hadFocus && target) target.focus({ preventScroll: true });
+  initPreferences({ openDialog, closeDialog, setupDialog });
+}
+
+/* Keep navigation available while content scrolls underneath. */
+function initStickyHeader() {
+  const header = $('[data-site-header]');
+  if (!header) return;
+  let previous;
+  const update = () => {
+    const scrolled = window.scrollY > 32;
+    if (scrolled !== previous) { header.classList.toggle('is-scrolled', scrolled); previous = scrolled; }
   };
-  const choose = (a, m) => { saveConsent(a, m); hideBanner(); };
-
-  if (banner) banner.hidden = Boolean(readConsent());
-  $$('[data-consent]').forEach((button) => button.addEventListener('click', () => {
-    if (button.dataset.consent === 'accept') choose(true, true);
-    else if (button.dataset.consent === 'reject') choose(false, false);
-  }));
-
-  if (!dialog) return;
-  setupDialog(dialog, footerSettings);
-  $$('[data-cookie-settings]').forEach((button) => button.addEventListener('click', () => {
-    const current = readConsent();
-    if (analytics) analytics.checked = Boolean(current && current.analytics);
-    if (marketing) marketing.checked = Boolean(current && current.marketing);
-    openDialog(dialog, button);
-  }));
-  $$('[data-close-cookies]', dialog).forEach((button) => button.addEventListener('click', () => closeDialog(dialog)));
-  $$('[data-save-cookies]', dialog).forEach((button) => button.addEventListener('click', () => {
-    choose(Boolean(analytics && analytics.checked), Boolean(marketing && marketing.checked));
-    closeDialog(dialog);
-  }));
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('pageshow', update);
 }
 
 /* Inquiry demonstration (not a form: nothing is submitted, sent or stored) */
@@ -364,85 +318,6 @@ function initCatalog() {
 }
 
 /* Construction films */
-function initFilms() {
-  const films = $$('[data-film]');
-  if (!films.length) return;
-  const connection = navigator.connection;
-  const autoplayAllowed = () => !prefersReducedMotion() && !(connection && connection.saveData === true);
-  const controllers = [];
-
-  films.forEach((film) => {
-    const video = film.matches('video') ? film : $('video', film);
-    if (!video) return;
-    const button = $('[data-video-toggle]', film);
-    const label = button ? $('[data-video-label]', button) : null;
-    const playIcon = button ? $('[data-play-icon]', button) : null;
-    const pauseIcon = button ? $('[data-pause-icon]', button) : null;
-    const c = { video, visible: false, manualPause: false, userPlay: false, systemPause: false };
-
-    video.autoplay = false;
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute('playsinline', '');
-
-    const sync = () => {
-      if (!button) return;
-      const playing = !video.paused && !video.ended;
-      const text = playing ? t('Pause film', 'Pausar película') : t('Play film', 'Reproducir película');
-      if (label) label.textContent = text;
-      if (!label || button.hasAttribute('aria-label')) button.setAttribute('aria-label', text);
-      if (playIcon) playIcon.hidden = playing;
-      if (pauseIcon) pauseIcon.hidden = !playing;
-    };
-    c.play = () => {
-      try {
-        const attempt = video.play();
-        if (attempt && typeof attempt.catch === 'function') attempt.catch(sync);
-      } catch { sync(); }
-    };
-    c.pause = () => { if (video.paused) return; c.systemPause = true; video.pause(); };
-    c.resume = () => {
-      if (c.visible && !c.manualPause && document.visibilityState === 'visible' && (c.userPlay || autoplayAllowed())) c.play();
-    };
-
-    video.addEventListener('play', () => { c.manualPause = false; sync(); });
-    video.addEventListener('pause', () => {
-      if (c.systemPause) c.systemPause = false;
-      else if (!video.ended) { c.manualPause = true; c.userPlay = false; }
-      sync();
-    });
-    video.addEventListener('ended', sync);
-    if (button) button.addEventListener('click', () => {
-      if (video.paused || video.ended) { c.manualPause = false; c.userPlay = true; c.play(); }
-      else { c.systemPause = false; c.manualPause = true; c.userPlay = false; video.pause(); }
-    });
-
-    if (!autoplayAllowed()) c.pause();
-    sync();
-    controllers.push(c);
-  });
-
-  if ('IntersectionObserver' in window) {
-    const byVideo = new Map(controllers.map((c) => [c.video, c]));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const c = byVideo.get(entry.target);
-        if (!c) return;
-        c.visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-        if (c.visible) c.resume();
-        else if (!entry.isIntersecting) c.pause();
-      });
-    }, { threshold: [0, 0.25] });
-    controllers.forEach((c) => observer.observe(c.video));
-  }
-  document.addEventListener('visibilitychange', () => {
-    controllers.forEach((c) => (document.visibilityState === 'hidden' ? c.pause() : c.resume()));
-  });
-  onMediaChange(reducedMotionQuery, () => controllers.forEach((c) => {
-    if (!c.userPlay && !autoplayAllowed()) c.pause(); else c.resume();
-  }));
-}
-
 /* Progressive motion: content stays visible without JS; animations never persist styles */
 function initMotion() {
   const headings = $$('[data-heading-reveal]');
@@ -515,7 +390,7 @@ function initLanguageLinks() {
 }
 
 function start() {
-  const components = { initMobileNav, initCookies, initInquiry, initCatalog, initFilms, initHomeMedia, initMotion, initLanguageLinks };
+  const components = { initMobileNav, initCookies, initStickyHeader, initInquiry, initCatalog, initHomeMedia, initMotion, initLanguageLinks };
   Object.entries(components).forEach(([name, init]) => {
     try { init(); } catch (error) { console.error(`ACCP: ${name} failed to start`, error); } // runs before any user input
   });

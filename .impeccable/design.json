@@ -321,12 +321,22 @@
       {
         "name": "commercial-photo-interval",
         "value": "6000ms",
-        "purpose": "Intervalo de fondo comercial, cuando la sección está visible y se permite movimiento."
+        "purpose": "Rotación de fondo de categoría con controles anterior/siguiente; respeta visibilidad y preferencias de movimiento."
       },
       {
         "name": "residential-photo-interval",
         "value": "6000ms",
-        "purpose": "Intervalo de fondo residencial, igual al comercial; ambos respetan visibilidad y preferencias de movimiento."
+        "purpose": "Rotación de fondo de categoría con controles anterior/siguiente; respeta visibilidad y preferencias de movimiento."
+      },
+      {
+        "name": "ambient-films",
+        "value": "muted loop",
+        "purpose": "Tres fondos sin controles visibles: Inicio, Comercial y Residencial. No se reproducen automáticamente con movimiento reducido o ahorro de datos, ni mientras están ocultos o fuera de pantalla."
+      },
+      {
+        "name": "fixed-header-surface",
+        "value": "200ms ease",
+        "purpose": "Cambio de superficie y compactación de la cabecera fija al desplazarse; sin transición con movimiento reducido."
       }
     ],
     "breakpoints": [
@@ -340,11 +350,15 @@
       },
       {
         "name": "navigation-max",
-        "value": "900px"
+        "value": "1100px"
       },
       {
         "name": "mobile-max",
         "value": "650px"
+      },
+      {
+        "name": "narrow-max",
+        "value": "360px"
       }
     ]
   },
@@ -369,7 +383,7 @@
       "name": "Outline button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Acción secundaria de contorno, mostrada sobre el fondo claro del aviso de cookies.",
+      "description": "Primitiva de contorno representada sobre claro; en la aplicación sigue los roles del tema activo, incluido el diálogo de preferencias.",
       "html": "<button class=\"ds-button ds-button-outline\" type=\"button\">Reject optional</button>",
       "css": ".ds-button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:14px 23px;background:var(--burgundy,#8a3444);color:var(--ivory,#f4f1ea);border:1px solid var(--burgundy,#8a3444);border-radius:3px;font:600 14px/1.35 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color 180ms ease-out,transform 150ms ease-out}.ds-button:active{transform:scale(.98)}.ds-button:focus-visible{outline:3px solid var(--limestone,#d8cbb7);outline-offset:5px}.ds-button:disabled{cursor:not-allowed;opacity:.5}@media(hover:hover) and (pointer:fine){.ds-button:hover{background:#712838;border-color:#712838}}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}.ds-button-outline{background:transparent;border-color:currentColor;color:var(--midnight,#0e2233)}.ds-button-outline:focus-visible{outline-color:var(--burgundy,#8a3444)}@media(hover:hover) and (pointer:fine){.ds-button-outline:hover{background:var(--midnight,#0e2233);color:var(--ivory,#f4f1ea);border-color:var(--midnight,#0e2233)}}"
     },
@@ -385,7 +399,7 @@
       "name": "Text field",
       "kind": "input",
       "refersTo": "input-field",
-      "description": "Campo claro con etiqueta, borde fino y foco Burgundy, como en el cuestionario.",
+      "description": "Muestra de la primitiva clara con etiqueta y borde fino. La aplicación resuelve fondo, texto, borde y foco con los roles del tema activo.",
       "html": "<label class=\"ds-field\">City or ZIP code<input class=\"ds-input\" type=\"text\" placeholder=\"For example, Fort Myers\" autocomplete=\"off\"/></label>",
       "css": ".ds-field{display:flex;flex-direction:column;gap:9px;color:var(--midnight,#0e2233);font:500 12px/1.65 Inter,Arial,sans-serif;min-width:0}.ds-input{width:100%;min-width:0;padding:13px 12px;border:1px solid #9aa8ac;border-radius:2px;color:var(--midnight,#0e2233);background:var(--white,#fff);font:400 16px/1.5 Inter,Arial,sans-serif;min-height:49px;caret-color:var(--burgundy,#8a3444)}.ds-input::placeholder{color:#69777e;font-size:13px;opacity:1}.ds-input:focus-visible{outline:3px solid var(--burgundy,#8a3444);outline-offset:5px}"
     },
@@ -393,7 +407,7 @@
       "name": "Desktop navigation",
       "kind": "nav",
       "refersTo": "navigation-link",
-      "description": "Navegación oscura con línea de estado actual y foco visible; sin reproducir el diálogo móvil.",
+      "description": "Primitiva de enlaces con estado actual y foco visible. La cabecera real es fija, usa el tema activo y queda transparente sobre los tres heroes; incluye selector de tema y descriptor CONSTRUCTION.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-nav-link\" href=\"#ds-commercial\" aria-current=\"page\">Commercial</a><a class=\"ds-nav-link\" href=\"#ds-residential\">Residential</a><a class=\"ds-nav-link\" href=\"#ds-process\">Our process</a></nav>",
       "css": ".ds-nav{display:flex;gap:clamp(18px,2.2vw,36px);align-items:center;background:var(--midnight,#0e2233);color:var(--ivory,#f4f1ea);font-family:Inter,Arial,sans-serif}.ds-nav-link{font-size:13px;line-height:1.65;white-space:nowrap;padding:15px 0;position:relative;color:inherit;text-decoration:none}.ds-nav-link::after{content:\"\";height:2px;background:var(--burgundy,#8a3444);position:absolute;bottom:6px;left:0;right:0;transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-nav-link[aria-current=page]::after{transform:scaleX(1)}.ds-nav-link:focus-visible{outline:3px solid var(--limestone,#d8cbb7);outline-offset:5px}@media(hover:hover) and (pointer:fine){.ds-nav-link:hover::after{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.ds-nav-link::after{transition-duration:.01ms}}"
     },
@@ -409,7 +423,7 @@
       "name": "Service row",
       "kind": "card",
       "refersTo": "service-row",
-      "description": "Fila editorial enlazada; título, explicación y flecha reemplazan un contenedor elevado.",
+      "description": "Fila editorial enlazada con título, explicación y flecha. visual añade fotografía del catálogo y agrupa el texto; la variante habitual conserva su estructura.",
       "html": "<div class=\"ds-service-list\"><a class=\"ds-service-row\" href=\"#ds-service\"><span class=\"ds-service-name\">New commercial buildings</span><span class=\"ds-service-summary\">Build a new commercial property around the needs of your business, with ACCP coordinating construction from site preparation through the building and interior work.</span><svg width=\"25\" height=\"25\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></a></div>",
       "css": ".ds-service-list{background:var(--midnight,#0e2233);color:var(--ivory,#f4f1ea);border-top:1px solid var(--line,rgba(216,203,183,.26));font-family:Inter,Arial,sans-serif}.ds-service-row{display:grid;grid-template-columns:minmax(220px,.8fr) 1fr 30px;gap:40px;padding:26px 0;border-bottom:1px solid var(--line,rgba(216,203,183,.26));align-items:center;color:inherit;text-decoration:none;transition:color 180ms ease-out}.ds-service-name{font:600 clamp(25px,2.5vw,34px)/1.06 Barlow,sans-serif;letter-spacing:-.01em}.ds-service-summary{font-size:13px;line-height:1.6;color:var(--muted,#b7c7d2);max-width:65ch}.ds-service-row svg{justify-self:end;transition:transform 220ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-service-row:focus-visible{outline:3px solid var(--limestone,#d8cbb7);outline-offset:5px}@media(hover:hover) and (pointer:fine){.ds-service-row:hover .ds-service-name{color:var(--limestone,#d8cbb7)}.ds-service-row:hover svg{transform:translate(3px,-3px)}}@media(max-width:650px){.ds-service-row{grid-template-columns:1fr 26px;gap:10px;padding:23px 0}.ds-service-name{font-size:30px}.ds-service-summary{grid-column:1;grid-row:2;font-size:12px;padding-right:25px}.ds-service-row svg{grid-column:2;grid-row:1/3;width:22px}}@media(prefers-reduced-motion:reduce){.ds-service-row,.ds-service-row svg{transition-duration:.01ms}}"
     },
@@ -432,13 +446,14 @@
   ],
   "narrative": {
     "northStar": "Fachada abierta",
-    "overview": "La identidad Fachada abierta se expresa mediante planos de Midnight y Structural Blue, superficies claras de Ivory y Limestone y acentos Burgundy para las acciones. Los títulos condensados dan escala a la arquitectura; Inter organiza las explicaciones y los controles. Las fotografías ocupan campos amplios y el contenido de servicios se ordena mediante filas y separadores.\n\nEl sistema utiliza esquinas casi rectas, iconos de trazo fino y profundidad concentrada en las imágenes y los elementos flotantes. El movimiento acompaña el acceso a contenido o confirma una interacción. Las entradas de título y los desplazamientos de imágenes respetan movimiento reducido; el contenido permanece visible sin depender de la animación.\n\nEstado de esta captura: implementación de demostración extraída del CSS y los componentes, con revisión visual posterior pendiente y sin aprobación atribuida a los socios. Los colores auxiliares describen la interfaz existente. Las rampas tonales del sidecar son muestras derivadas para el visor, no nuevas tintas autorizadas ni cambios aplicados al sitio.",
+    "overview": "La identidad Fachada abierta conserva Midnight, Structural Blue, Ivory, Limestone y Burgundy. Barlow Condensed da escala a los títulos e Inter organiza lectura y controles. Las fotografías ocupan campos amplios y los servicios se presentan mediante filas con separadores, con una variante fotográfica para los tres destacados de Inicio.\n\nLos temas son globales: claro con Ivory y Limestone, oscuro con Midnight y Structural Blue. El arranque sigue la preferencia del sistema y la cabecera permite cambiarlo. Los tres heroes usan video silencioso desde el borde superior, sin controles visibles ni banners separados; la cabecera fija es transparente al inicio de esos videos y toma la superficie del tema al desplazarse. CONSTRUCTION permanece visible junto al símbolo oficial en todos los anchos.\n\nEstado: demostración con refinamientos solicitados para revisión de los socios. No atribuye aprobación definitiva, cumplimiento legal ni verificación en dispositivos reales. Los tokens y fragmentos describen primitivas; themes.css aplica los roles semánticos de la aplicación. Las rampas del visor no son nuevas tintas de marca.",
     "keyCharacteristics": [
-      "Contraste entre superficies arquitectónicas oscuras y zonas claras de lectura.",
+      "Temas globales claro y oscuro con superficies semánticas de la paleta ACCP.",
       "Barlow Condensed para títulos e Inter para texto y controles.",
-      "Filas editoriales con separadores finos y fotografías sin marcos ornamentales.",
-      "Acciones Burgundy y foco visible que cambia según el fondo.",
-      "Composición adaptable con controles nativos y movimiento reducido."
+      "Campos fotográficos, filas con separadores y tres portadas cinematográficas.",
+      "Acciones Burgundy y foco visible según la superficie.",
+      "Cabecera fija con CONSTRUCTION visible y contacto junto a los datos de empresa en móvil.",
+      "Consentimiento editable, movimiento reducido y demostración sin envíos reales."
     ],
     "rules": [
       {
@@ -455,14 +470,20 @@
         "name": "The Tonal Depth Rule",
         "body": "Mantenga plano el contenido ordinario. Reserve las sombras de interfaz para el contacto flotante y el aviso de cookies; las fotografías utilizan su propia capa de contraste.",
         "section": "elevation"
+      },
+      {
+        "name": "The Global Theme Rule",
+        "body": "Aplique el modo claro u oscuro a todas las páginas mediante roles de superficie, texto, campos y foco. El sistema decide el tema inicial; ninguna categoría impone un modo. Solo Necesarias aceptada permite guardar consentimiento y tema en accp-demo-preferences-v2.",
+        "section": "colors"
       }
     ],
     "dos": [
       "Do conserve los SVG oficiales de Fachada abierta y el literal Build with Precision.",
-      "Do mantenga la firma horizontal a 240 px y el monograma completo móvil a 64 px, con el espacio de protección de la marca.",
+      "Do conserve CONSTRUCTION en la cabecera a cualquier ancho, el símbolo oficial con su mínimo de 48 px y las firmas SVG de menú y pie.",
       "Do conserve las parejas de texto/fondo y el foco visible en superficies claras y oscuras.",
       "Do compruebe ambas lenguas en los mismos anchos, sin recortar títulos o etiquetas.",
-      "Do conserve los controles de reproducción de los videos, las flechas de los carruseles y el comportamiento de movimiento reducido.",
+      "Do mantenga los tres fondos de video sin controles visibles, las flechas de los carruseles y el comportamiento de movimiento reducido.",
+      "Do aplique los temas globales mediante roles semánticos y persista preferencias solo con Necesarias aceptada.",
       "Do diferencie imágenes conceptuales de obras documentadas en el contenido que las acompaña."
     ],
     "donts": [

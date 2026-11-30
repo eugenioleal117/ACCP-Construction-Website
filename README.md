@@ -29,24 +29,36 @@ Comercial y Residencial tienen recorridos diferentes dentro del mismo sistema vi
 - `src/pages/`: generación de rutas y página 404.
 - `src/data/services.json`: catálogo y textos de servicios en EN/ES.
 - `src/lib/site.js`: rutas y enlaces con la base del proyecto.
-- `src/components/`: navegación, formulario de demostración y videos.
-- `src/scripts/main.js`: interacción del navegador y preferencias locales.
-- `src/styles/global.css`: estilos, adaptación móvil y movimiento.
+- `src/components/`: navegación, formulario de demostración, videos y contenido bilingüe.
+- `src/scripts/main.js`: interacción del navegador; `preferences.js` gestiona consentimiento y tema, y `home-media.js` controla los fondos animados.
+- `src/styles/global.css`: estilos base, adaptación móvil y movimiento; `themes.css` define las superficies semánticas de ambos temas.
 - `public/assets/`: imágenes, videos, logos y fuentes.
 
 La procedencia y las limitaciones del material visual se describen en [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md). Los conceptos comerciales y los timelapses no representan obras terminadas de ACCP.
 
-## Actualización de la portada
+## Portadas, temas y fotografías
 
 La portada incorpora `hero-commercial-timelapse.mp4`, un tercer video conceptual independiente de los dos videos de categoría, que se conservan. Muestra la construcción de unas oficinas modernas de dos plantas con cubierta plana. Dura 20,04 segundos y su exportación web mide 1344 × 768 y pesa 3,75 MB. Conserva la marca de HeyGen; no es una entrega en 1080p. Su póster es `hero-commercial-poster.jpg`.
 
-La cabecera de inicio es transparente y se superpone al video, que comienza desde el borde superior. Un sombreado gradual mantiene legibles el logo y la navegación. El cuestionario inicial es un poco más ancho y muestra “Southwest Florida” debajo del cuadro. Las cabeceras de las demás páginas conservan su presentación.
+Inicio, Comercial y Residencial abren con un video a sangre desde el borde superior, detrás de la cabecera fija. Al comenzar, la navegación es transparente; al desplazarse toma la superficie del tema para mantener la lectura. Los tres videos son bucles silenciosos sin botones de reproducción ni banners de película separados. Respetan movimiento reducido, ahorro de datos, visibilidad de la sección y pestaña oculta. Los archivos y pósteres de las dos categorías se conservan; ahora se muestran en sus portadas.
+
+El tema inicial sigue la preferencia del sistema y puede cambiarse desde la cabecera. El modo claro utiliza Ivory y Limestone; el oscuro utiliza Midnight y Structural Blue. Ambos se aplican a todas las páginas. Los fondos fotográficos mantienen su contraste y la cabecera conserva el símbolo con el descriptor CONSTRUCTION en todos los anchos. El cuestionario inicial es más ancho y muestra “Southwest Florida” debajo del cuadro.
 
 Las entradas Comercial y Residencial ocupan dos columnas del mismo ancho y altura, con contenido centrado; en móvil se apilan con las mismas dimensiones entre sí. Esta composición 50/50 no modifica la prioridad comercial 60/40 del negocio. Comercial alterna oficinas, almacén y restaurante; Residencial alterna exterior, cocina y sala. Ambos fondos cambian automáticamente cada 6 segundos, manteniendo los títulos, textos y tipografías. Cada entrada tiene únicamente flechas de imagen anterior y siguiente, separadas del enlace a la categoría. El puntero sobre el panel no detiene la rotación; el foco de teclado puede suspenderla mientras se opera el control. La rotación automática se detiene fuera de pantalla, con la pestaña oculta, movimiento reducido o ahorro de datos. Las flechas permiten cambiar de imagen manualmente.
 
+Los tres servicios destacados de Inicio incluyen fotografías. Residencial añade tres entradas fotográficas y la página Sobre ACCP incluye dos fotografías de obra, sin presentarlas como retratos de los socios. Esta última distingue la constitución de la empresa de la trayectoria anterior de Christopher Chipelo, presidente, y Aaron T. Phillips, vicepresidente. Su reconocimiento BBB enlaza al perfil oficial y utiliza el sello original del organismo.
+
+La referencia de licencia `CGC1535015` aparece debajo de la región en Inicio y en la introducción de Sobre ACCP, con etiqueta bilingüe y enlace a la consulta oficial de DBPR. La comprobación del número y el límite de la consulta de estado se documentan en `ASSET-PROVENANCE.md`.
+
 ## Alcance de la demostración
 
-El cuestionario permite probar los pasos, sus validaciones y la confirmación final. No envía consultas, no sube adjuntos y no conserva datos de contacto. Use datos de ejemplo. Las preferencias de cookies se guardan localmente en el navegador; no activan Google Analytics ni publicidad.
+El cuestionario permite probar los pasos, sus validaciones y la confirmación final. Incluye Other/Otro como alternativa compartida por ambas categorías. No envía consultas, no sube adjuntos y no conserva datos de contacto. Use datos de ejemplo.
+
+Las tres casillas de preferencias comienzan desmarcadas. Necesarias permite recordar consentimiento y tema en este dispositivo; el sitio y el cuestionario funcionan sin marcarla. Solo con esa autorización se escribe `accp-demo-preferences-v2` en `localStorage`. En caso contrario se elimina la persistencia previa y las elecciones se mantienen en memoria de la página. El registro anterior `accp-demo-consent-v1` se retira. Analítica y marketing siguen siendo controles de demostración y no activan rastreadores. El diálogo permite aceptar todas o guardar una selección.
+
+Al volver desde BFCache o recibir cambios de almacenamiento de otra pestaña, el controlador reconcilia las revocaciones. Cambiar el tema vuelve a comprobar la autorización antes de escribir. Un rechazo local se conserva hasta que el usuario vuelva a aceptar Necesarias expresamente.
+
+Declaraciones/Declarations reúne los avisos sobre IA, medios conceptuales y funcionamiento del cuestionario. Su enlace aparece en el pie después de Configurar cookies/Cookie settings; el aviso extenso anterior se retiró del pie. En pantallas estrechas, la columna de contacto queda junto a los datos de la empresa.
 
 La demo incluye enlaces de llamada y WhatsApp que pueden abrir aplicaciones externas. La privacidad, los términos y los controles de consentimiento son propuestas para revisión. Antes de operar el servicio real deben adaptarse a los proveedores y tratamientos de datos que se contraten.
 

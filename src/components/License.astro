@@ -1,0 +1,5 @@
+---
+const { lang='en', class:className='' }=Astro.props;
+const t=(en,es)=>lang==='es'?es:en;
+---
+<p class:list={['license-reference',className]}><span>{t('Florida General Contractor','Contratista general de Florida')}</span><span aria-hidden="true">·</span><a href="https://www.myfloridalicense.com/wl11.asp?licnbr=CGC1535015&mode=1&namechange=Y" target="_blank" rel="noopener noreferrer" aria-label={t('Florida contractor license CGC1535015','Licencia de contratista en Florida CGC1535015')}>CGC1535015</a></p>

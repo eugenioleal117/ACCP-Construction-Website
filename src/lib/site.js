@@ -15,6 +15,7 @@ export const paths = {
   privacy: { en: 'privacy', es: 'es/privacidad' },
   terms: { en: 'terms', es: 'es/terminos' },
   cookies: { en: 'cookies', es: 'es/cookies' },
+  declarations: { en: 'declarations', es: 'es/declaraciones' },
 };
 export function url(path = '') { return base + (path ? path.replace(/^\/+|\/+$/g, '') + '/' : ''); }
 export function pageUrl(page, lang) { return url(paths[page][lang]); }

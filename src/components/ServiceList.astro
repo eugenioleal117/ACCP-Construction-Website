@@ -1,6 +1,9 @@
 ---
 import Icon from './Icon.astro';
-import { serviceUrl } from '../lib/site.js';
-const { entries=[], lang='en', filterable=false }=Astro.props;
+import { base, serviceUrl } from '../lib/site.js';
+const { entries=[], lang='en', filterable=false, visual=false }=Astro.props;
 ---
-<div class="service-list">{entries.map((s,index)=><a class="service-row" href={serviceUrl(s,lang)} data-service-group={filterable?s.group:undefined}><span class="service-row-name">{s.name[lang]}</span><span class="service-row-summary">{s.summary[lang]}</span><Icon name="diagonal" size={25}/></a>)}</div>
+<div class:list={['service-list',{'service-list-visual':visual}]}>{entries.map(s=><a class:list={['service-row',{'service-row-visual':visual}]} href={serviceUrl(s,lang)} data-service-group={filterable?s.group:undefined}>
+  {visual ? <><div class="service-row-photo"><img src={`${base}assets/${s.image}`} alt="" width="1448" height="1086" loading="lazy" decoding="async"/></div><div class="service-row-info"><span class="service-row-name">{s.name[lang]}</span><span class="service-row-summary">{s.summary[lang]}</span></div></> : <><span class="service-row-name">{s.name[lang]}</span><span class="service-row-summary">{s.summary[lang]}</span></>}
+  <Icon name="diagonal" size={25}/>
+</a>)}</div>

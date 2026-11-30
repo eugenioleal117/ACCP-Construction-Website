@@ -1,12 +1,13 @@
 ---
 import Icon from './Icon.astro';
+import License from './License.astro';
 import { base, pageUrl } from '../lib/site.js';
 const { lang = 'en' } = Astro.props;
 const t = (en, es) => lang === 'es' ? es : en;
 ---
-<section class="home-hero" data-hero-film aria-labelledby="home-title">
+<section class="home-hero cinematic-hero" data-ambient-section aria-labelledby="home-title">
   <div class="home-hero-media" aria-hidden="true">
-    <video data-hero-video data-src={`${base}assets/hero-commercial-timelapse.mp4`} muted loop playsinline preload="none" poster={`${base}assets/hero-commercial-poster.jpg`} tabindex="-1" disablepictureinpicture></video>
+    <video data-ambient-video data-src={`${base}assets/hero-commercial-timelapse.mp4`} muted autoplay loop playsinline preload="none" poster={`${base}assets/hero-commercial-poster.jpg`} tabindex="-1" disablepictureinpicture></video>
   </div>
   <div class="home-hero-shade" aria-hidden="true"></div>
   <div class="home-opening wrap">
@@ -18,7 +19,6 @@ const t = (en, es) => lang === 'es' ? es : en;
       <h2>{t('What are you planning?','¿Qué planea construir?')}</h2><p>{t('Let’s find the right starting point.','Encontremos el punto de partida.')}</p>
       <fieldset><legend class="sr-only">{t('Project type','Tipo de proyecto')}</legend><label><input type="radio" name="type" value="commercial" required/>{t('Commercial','Comercial')}</label><label><input type="radio" name="type" value="residential" required/>{t('Residential','Residencial')}</label></fieldset>
       <button class="button" type="submit">{t('Start your project','Iniciar mi proyecto')}<Icon name="arrow"/></button>
-    </form><p class="home-region">Southwest Florida</p></div>
+    </form><p class="home-region">Southwest Florida</p><License lang={lang} class="home-license"/></div>
   </div>
-  <div class="home-hero-controls wrap"><button class="hero-film-toggle" type="button" data-hero-toggle hidden><span data-play-icon><Icon name="play" size={16}/></span><span data-pause-icon hidden><Icon name="pause" size={16}/></span><span data-video-label>{t('Play background video','Reproducir video de fondo')}</span></button></div>
 </section>

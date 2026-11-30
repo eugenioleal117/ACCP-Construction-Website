@@ -1,21 +1,23 @@
 ---
 import Icon from './Icon.astro';
 import { pageUrl, base } from '../lib/site.js';
-const { lang = 'en', page = 'home', light = false } = Astro.props;
+const { lang = 'en', page = 'home' } = Astro.props;
+const cinematic = ['home','commercial','residential'].includes(page);
 const t = (en, es) => lang === 'es' ? es : en;
 const links = [['commercial',t('Commercial','Comercial')],['residential',t('Residential','Residencial')],['process',t('Our process','Nuestro proceso')],['about',t('About ACCP','Sobre ACCP')]];
 ---
 <a class="skip-link" href="#main">{t('Skip to content','Ir al contenido')}</a>
-<header class:list={['site-header', { 'header-light': light, 'header-overlay': page === 'home' }]}>
+<header class:list={['site-header', { 'header-overlay': cinematic }]} data-site-header>
   <div class="header-inner">
-    <a class="brand" href={pageUrl('home',lang)} aria-label={t('ACCP Construction home','Inicio ACCP Construction')}><picture><source media="(max-width: 900px)" srcset={`${base}assets/${light?'mark.svg':'mark-light.svg'}`}/><img src={`${base}assets/logo-${light ? 'dark' : 'light'}.svg`} alt="ACCP Construction" width="600" height="256" loading="eager" /></picture></a>
+    <a class="brand" href={pageUrl('home',lang)} aria-label={t('ACCP Construction home','Inicio ACCP Construction')}><span class="brand-mark" aria-hidden="true"><img class="brand-on-dark" src={`${base}assets/mark-light.svg`} alt="" width="256" height="256"/><img class="brand-on-light" src={`${base}assets/mark.svg`} alt="" width="256" height="256"/></span><span class="brand-descriptor">Construction</span></a>
     <nav class="desktop-nav" aria-label={t('Main navigation','Navegación principal')}>{links.map(([key,label])=><a href={pageUrl(key,lang)} aria-current={page===key?'page':undefined}>{label}</a>)}</nav>
+    <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label={t('Switch to light mode','Cambiar a modo claro')}><span class="theme-icon-light"><Icon name="sun" size={21}/></span><span class="theme-icon-dark"><Icon name="moon" size={21}/></span></button>
     <a class="button button-small header-cta" href={pageUrl('inquiry',lang)}>{t('Start your project','Iniciar mi proyecto')}<Icon name="diagonal" size={16}/></a>
     <button class="icon-button menu-trigger" data-open-menu aria-label={t('Open navigation','Abrir navegación')} aria-controls="mobile-nav"><Icon name="menu" size={27}/></button>
   </div>
 </header>
 <dialog id="mobile-nav" class="nav-dialog" aria-label={t('Navigation','Navegación')}>
-  <div class="nav-dialog-head"><img src={`${base}assets/logo-light.svg`} alt="ACCP Construction" width="240" height="102"/><button class="icon-button" data-close-menu aria-label={t('Close navigation','Cerrar navegación')}><Icon name="close" size={28}/></button></div>
+  <div class="nav-dialog-head"><span class="dialog-brand"><img class="logo-on-dark" src={`${base}assets/logo-light.svg`} alt="ACCP Construction" width="240" height="102"/><img class="logo-on-light" src={`${base}assets/logo-dark.svg`} alt="ACCP Construction" width="240" height="102"/></span><button class="icon-button" data-close-menu aria-label={t('Close navigation','Cerrar navegación')}><Icon name="close" size={28}/></button></div>
   <nav aria-label={t('Mobile navigation','Navegación móvil')}>
     {links.map(([key,label])=><a href={pageUrl(key,lang)}>{label}<Icon name="diagonal" size={30}/></a>)}
     <a href={pageUrl('services',lang)}>{t('All services','Todos los servicios')}<Icon name="diagonal" size={30}/></a>

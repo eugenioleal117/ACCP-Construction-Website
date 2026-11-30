@@ -37,6 +37,10 @@ La entrada Comercial reutiliza `commercial-office.webp`, `commercial-warehouse.w
 
 Los fondos cambian automáticamente cada 6 segundos en ambas categorías, con flechas de imagen anterior y siguiente y sin botón de pausa. Los paneles tienen las mismas dimensiones y el contenido centrado; los textos permanecen fijos. El puntero no suspende la rotación. El foco de teclado puede suspenderla temporalmente; con movimiento reducido o ahorro de datos detectado no hay rotación automática. Las flechas conservan el cambio manual de imagen. La presentación no recorta ni modifica los archivos originales; utiliza el encuadre del contenedor mediante CSS.
 
+## Fotografías en servicios e historia
+
+Los tres servicios destacados de Inicio reutilizan las imágenes de su catálogo. Las tres entradas fotográficas residenciales y las dos fotografías de Sobre ACCP reutilizan los recursos aportados por la empresa. `team.webp` muestra trabajo de renovación y `construction.webp` una obra interior; ninguna se identifica como retrato de Christopher Chipelo o Aaron T. Phillips. Estos cambios de presentación no añaden fotografías ni acreditan casos nuevos.
+
 ## Videos
 
 | Recurso | Procedencia y alcance |
@@ -52,10 +56,22 @@ El video de la categoría Comercial conserva la marca visible de HeyGen. El resu
 
 El nuevo video de portada y su póster también conservan la marca visible de HeyGen. Se solicitó 1080p, pero el proveedor entregó 1344 × 768; no se amplió para simular la resolución solicitada. El encuadre presenta una ligera deriva y el edificio ocupa más espacio que el previsto en el prompt. Estas limitaciones permanecen registradas en la revisión. Ninguno de los tres videos documenta una obra ejecutada por ACCP.
 
+Los dos films de categoría ahora ocupan las portadas de Comercial y Residencial. Los tres se presentan como fondos silenciosos en bucle, sin controles visibles ni bloques de película independientes. El controlador respeta movimiento reducido, ahorro de datos y visibilidad. El tema claro u oscuro no modifica los archivos de imagen o video.
+
+## Sello BBB
+
+`public/assets/bbb-accredited.svg` es el sello oficial de empresa acreditada enlazado desde el [perfil de ACCP en BBB](https://www.bbb.org/us/fl/cape-coral/profile/general-contractor/accp-construction-corp-0653-90448585). Se obtuvo de [Accredited Business Seal, No Rating, RGB](https://m.bbb.org/brand/seals/Accredited_Business_Seal_NoRating_RGB.svg) y se guardó sin alterar sus 12.093 bytes. SHA-256: `e43451680c53ea4911c37cc595c3f225c292c08e0a689b2c2c92bebe5a0b7813`.
+
+El sello no incorpora calificación. La página muestra A+ en texto separado y enlaza al perfil, que también indica acreditación desde el 30 de octubre de 2024. La comprobación se realizó el 30 de noviembre de 2026 y consta en el registro local `qa/founders-trust-evidence.md`. El sello conserva la identidad de BBB; no es un recurso generado con IA ni una verificación de licencia o seguro de construcción.
+
+## Referencia de licencia
+
+`License.astro` muestra `CGC1535015` en Inicio y Sobre ACCP y enlaza a la [consulta oficial de licencia de DBPR](https://www.myfloridalicense.com/wl11.asp?licnbr=CGC1535015&mode=1&namechange=Y). El número se contrastó con `ACCP Construction Services.pdf` (páginas 1 y 18), el sitio actual de ACCP, la lista de contratistas de Lee County y el perfil de BBB. La consulta directa de estado en DBPR devolvió errores HTTP 502/403 en esta revisión; no se confirmó su estado activo en DBPR ni una fecha de vencimiento. La interfaz publica la referencia y el enlace de consulta, sin añadir esas afirmaciones.
+
 ## Identidad y tipografías
 
 `logo-light.svg`, `logo-dark.svg`, `mark.svg`, `mark-light.svg` y `favicon.svg` son copias de los maestros aprobados de la identidad Fachada abierta. `mark-light.svg` conserva la variante Ivory del símbolo. La preparación de la demo no modificó su geometría ni sus colores.
 
 Inter y Barlow Condensed se sirven desde `public/assets/fonts/`. Sus licencias SIL Open Font License 1.1 se conservan en `Inter-LICENSE.txt` y `Barlow-LICENSE.txt`, dentro de la misma carpeta. La publicación de este repositorio no concede una licencia abierta sobre la marca ni sobre las fotografías de ACCP.
 
-El sitio incluye un aviso general del uso de IA en el pie. La selección y el contexto de las imágenes deben seguir diferenciando los conceptos de la actividad documentada de ACCP.
+Los avisos sobre IA y medios conceptuales se reúnen en Declaraciones/Declarations, enlazado desde el pie después de Configurar cookies/Cookie settings. La selección y el contexto de las imágenes deben seguir diferenciando los conceptos de la actividad documentada de ACCP.

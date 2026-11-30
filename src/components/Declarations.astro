@@ -1,0 +1,20 @@
+---
+import { pageUrl } from '../lib/site.js';
+const { lang='en' }=Astro.props;
+const t=(en,es)=>lang==='es'?es:en;
+---
+<section class="wrap section-space legal-page declarations-page" aria-labelledby="declarations-title">
+  <h1 id="declarations-title" data-heading-reveal>{t('Declarations','Declaraciones')}</h1>
+  <p class="legal-intro">{t('Information about the imagery, construction films and inquiry in this design preview.','Información sobre las imágenes, los videos de construcción y el cuestionario de esta propuesta de diseño.')}</p>
+
+  <h2>{t('AI-assisted imagery','Imágenes asistidas por IA')}</h2>
+  <p>{t('Some images and construction films use artificial intelligence to illustrate the services. Commercial illustrations and construction timelapse films are conceptual visualizations. They do not show completed ACCP projects.','Algunas imágenes y videos de construcción utilizan inteligencia artificial para ilustrar los servicios. Las ilustraciones comerciales y los videos timelapse son visualizaciones conceptuales. No muestran proyectos ejecutados por ACCP.')}</p>
+  <p>{t('The residential photographs supplied by ACCP received AI-assisted corrections to exposure, color and perspective. Project case studies will be added when supporting material and permission to publish are available.','Las fotografías residenciales aportadas por ACCP recibieron correcciones de exposición, color y perspectiva asistidas por IA. Los casos de proyectos se incorporarán cuando se disponga de documentación y autorización para publicarlos.')}</p>
+
+  <h2>{t('Current construction films','Videos de construcción actuales')}</h2>
+  <p>{t('The homepage film and the commercial category film are provisional videos at 1344 × 768 pixels and retain visible HeyGen branding. The residential film is 1120 × 640 pixels. These files are part of the design demonstration.','El video de portada y el de la categoría Comercial son provisionales, miden 1344 × 768 píxeles y conservan la marca visible de HeyGen. El video residencial mide 1120 × 640 píxeles. Estos archivos forman parte de la demostración de diseño.')}</p>
+
+  <h2>{t('Demonstration inquiry','Cuestionario de demostración')}</h2>
+  <p>{t('You can try the inquiry with sample information. Completing it does not send a project request, upload files, save contact details or subscribe you to promotional emails.','Puede probar el cuestionario con información de ejemplo. Al completar el recorrido, no se envían solicitudes ni se suben archivos. Los datos de contacto no se guardan y no se activa una suscripción a correos promocionales.')}</p>
+  <p>{t('The','El')} <a href={pageUrl('privacy',lang)}>{t('privacy notice','aviso de privacidad')}</a> {t('explains the data handling in this preview. The','explica el tratamiento de datos en esta vista previa. Los')} <a href={pageUrl('terms',lang)}>{t('website terms','términos del sitio')}</a> {t('describe its demonstration scope.','describen su alcance demostrativo.')}</p>
+</section>

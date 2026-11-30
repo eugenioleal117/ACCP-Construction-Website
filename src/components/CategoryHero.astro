@@ -1,0 +1,20 @@
+---
+import Film from './Film.astro';
+import Icon from './Icon.astro';
+import { pageUrl } from '../lib/site.js';
+const { kind='commercial', lang='en' }=Astro.props;
+const t=(en,es)=>lang==='es'?es:en;
+const commercial=kind==='commercial';
+---
+<section class:list={['cinematic-hero','category-hero',`category-hero-${kind}`]} data-ambient-section aria-labelledby="category-title">
+  <Film kind={kind}/>
+  <div class="cinematic-shade" aria-hidden="true"></div>
+  <div class="wrap category-hero-content">
+    <div class="category-hero-copy">
+      <h1 id="category-title" data-heading-reveal><span data-line>{commercial?t('Commercial','Construcción'):t('Residential','Construcción')}</span><span data-line>{commercial?t('Construction.','Comercial.'):t('Construction.','Residencial.')}</span></h1>
+      <p class="large-copy">{commercial?t('A space that works for your business.','Un espacio que funciona para su negocio.'):t('Build a home that fits your life.','Construya una vivienda que se adapte a su vida.')}</p>
+      <p>{commercial?t('From a new building to a change of use, we help coordinate the work around your property, your plans and the business you want to build.','Desde un edificio nuevo hasta un cambio de uso, coordinamos el trabajo en torno a su inmueble, sus planes y el negocio que desea construir.'):t('A custom home on your own lot, a complete renovation or more room to live. Start with what matters to you.','Una casa personalizada en su terreno, una renovación integral o más espacio para vivir. Comenzamos por lo que es importante para usted.')}</p>
+      <a class="button" href={`${pageUrl('inquiry',lang)}?type=${kind}`}>{t('Tell us about your project','Cuéntenos sobre su proyecto')}<Icon name="arrow"/></a>
+    </div>
+  </div>
+</section>

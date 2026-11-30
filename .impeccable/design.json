@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T21:25:04.418Z",
+  "generatedAt": "2026-11-30T21:33:07.900Z",
   "title": "Design System: ACCP Construction",
   "extensions": {
     "colorMeta": {
@@ -320,13 +320,13 @@
       },
       {
         "name": "commercial-photo-interval",
-        "value": "4000ms",
-        "purpose": "Rotación automática de fondo cada 4 segundos con controles anterior/siguiente; respeta visibilidad y movimiento reducido. El puntero no suspende la rotación; el foco de teclado puede suspenderla mientras se usa el control."
+        "value": "3000ms",
+        "purpose": "Rotación automática de fondo cada 3 segundos con controles anterior/siguiente; respeta visibilidad y movimiento reducido. El puntero no suspende la rotación; el foco de teclado puede suspenderla mientras se usa el control."
       },
       {
         "name": "residential-photo-interval",
-        "value": "4000ms",
-        "purpose": "Rotación automática de fondo cada 4 segundos con controles anterior/siguiente; respeta visibilidad y movimiento reducido. El puntero no suspende la rotación; el foco de teclado puede suspenderla mientras se usa el control."
+        "value": "3000ms",
+        "purpose": "Rotación automática de fondo cada 3 segundos con controles anterior/siguiente; respeta visibilidad y movimiento reducido. El puntero no suspende la rotación; el foco de teclado puede suspenderla mientras se usa el control."
       },
       {
         "name": "ambient-films",

@@ -84,7 +84,7 @@ function initCarousel(article) {
   if (slides.length < 2 || !prev || !next) return; // markup keeps the first photo and the link
   const buttons = [prev, next];
   const parsed = Number(article.dataset.interval);
-  const interval = Number.isFinite(parsed) && parsed > 0 ? Math.min(Math.max(parsed, 2000), 60000) : 4000;
+  const interval = Number.isFinite(parsed) && parsed > 0 ? Math.min(Math.max(parsed, 2000), 60000) : 3000;
   const ready = new WeakSet();
   const broken = new WeakSet();
   const pending = new Map();

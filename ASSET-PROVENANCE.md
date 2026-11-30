@@ -1,6 +1,6 @@
 # Procedencia del material visual
 
-Los recursos de esta demostración incluyen fotografías aportadas por ACCP, ilustraciones comerciales generadas con IA y dos videos conceptuales. Las ilustraciones y los timelapses muestran posibilidades de construcción; no documentan proyectos terminados de ACCP.
+Los recursos de esta demostración incluyen fotografías aportadas por ACCP, ilustraciones comerciales generadas con IA y tres videos conceptuales. Las ilustraciones y los timelapses muestran posibilidades de construcción; no documentan proyectos terminados de ACCP.
 
 ## Fotografías aportadas por ACCP
 
@@ -31,6 +31,12 @@ Los cinco recursos siguientes son conceptos generados con IA. No representan inm
 
 La preparación para la web convirtió las trece imágenes a WebP con calidad 80 y ajustó su tamaño, sin recortarlas, añadir elementos ni retocar su contenido. Los archivos originales permanecen intactos. Cada WebP pesa menos de 500 KB.
 
+## Fondos rotatorios de la portada
+
+La entrada Comercial reutiliza `commercial-office.webp`, `commercial-warehouse.webp` y `commercial-restaurant.webp`, en ese orden. Los tres mantienen su clasificación de conceptos comerciales generados con IA. La entrada Residencial reutiliza `residential-exterior.webp`, `kitchen.webp` y `living.webp`, fotografías aportadas por ACCP con las correcciones descritas arriba. La rotación no cambia su procedencia ni acredita proyectos nuevos.
+
+Los fondos cambian cada 6,5 segundos en Comercial y 7,8 segundos en Residencial, con controles de pausa y siguiente imagen. Los textos permanecen fijos. Con movimiento reducido o ahorro de datos detectado se muestra un fondo estático.
+
 ## Videos
 
 | Recurso | Procedencia y alcance |
@@ -39,8 +45,12 @@ La preparación para la web convirtió las trece imágenes a WebP con calidad 80
 | `residential-timelapse-poster.jpg` | Portada conceptual del video residencial, conservada desde la propuesta anterior. Mide 1344 × 768. |
 | `commercial-timelapse.mp4` | Visualización conceptual generada con HeyGen Video 1. La versión web mide 1344 × 768 y dura aproximadamente 20 segundos. Se exportó en H.264 sin audio, con inicio rápido y sin ampliar ni recortar la imagen. |
 | `commercial-poster.jpg` | Portada extraída del video comercial. Comparte su carácter conceptual y sus limitaciones. |
+| `hero-commercial-timelapse.mp4` | Tercer video independiente, generado con HeyGen Video 1, ID `cf160bef9a584c86b3cff0652f468815`. Visualización de apariencia fotográfica de unas oficinas modernas de dos plantas con cubierta plana. La exportación web dura 20,042 segundos, mide 1344 × 768 y pesa 3.749.809 bytes (3,75 MB decimales). H.264 sin audio, con inicio rápido y sin ampliación. El prompt, origen y revisión se registran en [qa/hero-video.json](qa/hero-video.json). |
+| `hero-commercial-poster.jpg` | Fotograma del segundo 19 del nuevo video de portada, de 1344 × 768 y 117.943 bytes. Conserva la marca del proveedor y el carácter conceptual del video de origen; su extracción consta en [qa/hero-video.json](qa/hero-video.json). |
 
-El video comercial conserva la marca visible de HeyGen. El resultado tiene una cubierta inclinada con un acabado que no satisface por completo la apariencia de edificio terminado prevista para producción. También tiene una resolución inferior a la solicitada originalmente. Se incluye provisionalmente para revisar el diseño; requiere sustitución por un recurso aceptado antes del lanzamiento definitivo. No se eliminó la marca ni se realizó otra generación para esta versión.
+El video de la categoría Comercial conserva la marca visible de HeyGen. El resultado tiene una cubierta inclinada con un acabado que no satisface por completo la apariencia de edificio terminado prevista para producción. También tiene una resolución inferior a la solicitada originalmente. Su aceptación para la web final sigue pendiente; esta actualización conserva ese archivo.
+
+El nuevo video de portada y su póster también conservan la marca visible de HeyGen. Se solicitó 1080p, pero el proveedor entregó 1344 × 768; no se amplió para simular la resolución solicitada. El encuadre presenta una ligera deriva y el edificio ocupa más espacio que el previsto en el prompt. Estas limitaciones permanecen registradas en la revisión. Ninguno de los tres videos documenta una obra ejecutada por ACCP.
 
 ## Identidad y tipografías
 

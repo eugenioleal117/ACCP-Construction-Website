@@ -1,3 +1,5 @@
+import { initHomeMedia } from './home-media.js';
+
 // ACCP design demonstration: client-side behavior.
 // No network requests, analytics or personal-data persistence. Only cookie
 // preferences are stored, under a single localStorage key.
@@ -513,7 +515,7 @@ function initLanguageLinks() {
 }
 
 function start() {
-  const components = { initMobileNav, initCookies, initInquiry, initCatalog, initFilms, initMotion, initLanguageLinks };
+  const components = { initMobileNav, initCookies, initInquiry, initCatalog, initFilms, initHomeMedia, initMotion, initLanguageLinks };
   Object.entries(components).forEach(([name, init]) => {
     try { init(); } catch (error) { console.error(`ACCP: ${name} failed to start`, error); } // runs before any user input
   });

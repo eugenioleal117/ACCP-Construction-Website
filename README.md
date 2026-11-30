@@ -36,13 +36,19 @@ Comercial y Residencial tienen recorridos diferentes dentro del mismo sistema vi
 
 La procedencia y las limitaciones del material visual se describen en [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md). Los conceptos comerciales y los timelapses no representan obras terminadas de ACCP.
 
+## Actualización de la portada
+
+La portada incorpora `hero-commercial-timelapse.mp4`, un tercer video conceptual independiente de los dos videos de categoría, que se conservan. Muestra la construcción de unas oficinas modernas de dos plantas con cubierta plana. Dura 20,04 segundos y su exportación web mide 1344 × 768 y pesa 3,75 MB. Conserva la marca de HeyGen; no es una entrega en 1080p. Su póster es `hero-commercial-poster.jpg`.
+
+Las entradas Comercial y Residencial rotan únicamente sus fondos, manteniendo los títulos, textos y tipografías. Comercial alterna oficinas, almacén y restaurante cada 6,5 segundos; Residencial alterna exterior, cocina y sala cada 7,8 segundos. Cada entrada tiene controles de pausa y siguiente imagen. Con movimiento reducido o ahorro de datos detectado, los fondos permanecen estáticos.
+
 ## Alcance de la demostración
 
 El cuestionario permite probar los pasos, sus validaciones y la confirmación final. No envía consultas, no sube adjuntos y no conserva datos de contacto. Use datos de ejemplo. Las preferencias de cookies se guardan localmente en el navegador; no activan Google Analytics ni publicidad.
 
 La demo incluye enlaces de llamada y WhatsApp que pueden abrir aplicaciones externas. La privacidad, los términos y los controles de consentimiento son propuestas para revisión. Antes de operar el servicio real deben adaptarse a los proveedores y tratamientos de datos que se contraten.
 
-El video comercial es provisional: conserva una marca visible de HeyGen y presenta limitaciones de resolución y acabado de la cubierta. Debe sustituirse por un recurso de producción aceptado antes del lanzamiento definitivo. El video residencial también es una visualización conceptual.
+El video de la categoría Comercial es provisional: conserva una marca visible de HeyGen y presenta limitaciones de resolución y acabado de la cubierta. Su aceptación para la web final sigue pendiente. El video de la categoría Residencial también es una visualización conceptual. Ambos son distintos del nuevo video de portada.
 
 El backend de formularios, la verificación anti-spam, los correos, la conservación de leads y consentimientos, la analítica real y el CRM quedan para las etapas posteriores. La demo solicita a los buscadores que no la indexen. La revisión de accesibilidad y SEO de esta propuesta no certifica cumplimiento legal ni posiciones en buscadores.
 

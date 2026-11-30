@@ -312,6 +312,21 @@
         "name": "reduced-motion-duration",
         "value": ".01ms",
         "purpose": "Reducción CSS; las entradas JavaScript se omiten y las imágenes no se desplazan."
+      },
+      {
+        "name": "pathway-crossfade",
+        "value": "1000ms ease",
+        "purpose": "Disolvencia de opacidad entre fondos de una misma categoría; los textos se conservan."
+      },
+      {
+        "name": "commercial-photo-interval",
+        "value": "6500ms",
+        "purpose": "Intervalo de fondo comercial, cuando la sección está visible y se permite movimiento."
+      },
+      {
+        "name": "residential-photo-interval",
+        "value": "7800ms",
+        "purpose": "Intervalo residencial independiente."
       }
     ],
     "breakpoints": [

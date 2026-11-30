@@ -135,7 +135,7 @@ Estado: demostración con refinamientos solicitados por el usuario para revisió
 - Acciones Burgundy y foco visible que cambia según el fondo.
 - Composición adaptable con controles nativos y movimiento reducido.
 
-La autoridad visual es el manual, las correcciones del usuario y el contrato de la superficie. `src/styles/global.css` conserva los estilos base; `src/styles/themes.css` aplica los roles semánticos de ambos temas. Los componentes Astro y los módulos de interacción completan el sistema. Los fragmentos del sidecar y los tokens iniciales describen las primitivas; las superficies de la aplicación se resuelven según el tema. La documentación no sustituye la revisión del resultado renderizado.
+La autoridad visual es el manual, las correcciones del usuario y el contrato de la superficie. `src/styles/global.css` conserva los estilos base; `src/styles/themes.css` contiene los refinamientos de navegación, medios y distribución responsive. Los componentes Astro y los módulos de interacción completan el sistema. Los fragmentos del sidecar y los tokens iniciales describen las primitivas; cada página conserva la combinación de superficies aprobada. La documentación no sustituye la revisión del resultado renderizado.
 
 ## Colors
 
@@ -143,8 +143,8 @@ Los azules estructurales y los neutros minerales sostienen la interfaz; Burgundy
 
 ### Primary
 
-- **Structural Blue** (`colors.blue`): superficies elevadas y cuestionario inicial en modo oscuro.
-- **Midnight** (`colors.midnight`): fondo oscuro y contraste de los campos fotográficos; también texto del tema claro.
+- **Structural Blue** (`colors.blue`): superficies de apoyo y cuestionario inicial de Home.
+- **Midnight** (`colors.midnight`): fondo oscuro y contraste de los campos fotográficos; también texto sobre Ivory.
 
 ### Secondary
 
@@ -157,25 +157,13 @@ Los azules estructurales y los neutros minerales sostienen la interfaz; Burgundy
 - **White e Ink** (`colors.white`, `colors.ink`): fondo de campos y texto en superficies claras.
 - **Texto secundario** (`colors.muted-dark`, `colors.muted-light`): explicaciones de menor jerarquía según el tema.
 - **Separadores** (`colors.line-dark`, `colors.line-light`): bordes translúcidos; algunos paneles locales ajustan su opacidad.
-- **Midnight del pie** (`colors.footer-midnight`): campo continuo del footer en modo oscuro; el claro utiliza Limestone.
+- **Midnight del pie** (`colors.footer-midnight`): campo continuo del footer en todas las páginas.
 
-### Global themes
+### Contraste por página
 
-El tema inicial sigue `prefers-color-scheme`. El botón de la cabecera permite cambiar entre claro y oscuro en todas las páginas; ninguna categoría impone un modo. El arranque del tema se ejecuta antes de mostrar el contenido. Las fotografías y los videos conservan su color original y su capa de contraste.
+La combinación de colores queda fijada por el contenido y no depende de la apariencia del dispositivo. Home y Comercial usan Midnight, con bandas Ivory para separar contenido. Residencial, los servicios residenciales, About, Proceso, Áreas, FAQ y las páginas legales usan Ivory con texto oscuro. Los videos conservan sus portadas y capas de contraste aprobadas. El pie y el menú móvil permanecen oscuros; el cuestionario de portada mantiene Structural Blue y los formularios y avisos usan Ivory. Burgundy guía las acciones.
 
-| Rol | Claro | Oscuro |
-|---|---|---|
-| Fondo de página | Ivory `#f4f1ea` | Midnight `#0e2233` |
-| Superficie | White `#fff` | `#183449` |
-| Superficie elevada | `#ece5d9` | Structural Blue `#284f6b` |
-| Superficie alterna | `#e7ded0` | `#142d41` |
-| Texto principal | Midnight `#0e2233` | Ivory `#f4f1ea` |
-| Texto secundario | `#526373` | `#b7c7d2` |
-| Pie | Limestone `#d8cbb7` | `#091c2b` |
-
-Los roles se expresan mediante variables como `--page-bg`, `--surface`, `--text`, `--text-muted`, `--control-border` y `--focus`. Los formularios, diálogos, menús y avisos usan esos roles. El cuestionario de portada es Ivory en claro y Structural Blue en oscuro. Burgundy conserva la acción principal en ambos modos.
-
-Dos tonos auxiliares del refinamiento tienen una función local: `#d3dee6` es el texto de apoyo sobre el fondo fotográfico de las portadas de categoría; `#8395a0` separa las opciones y los bordes del formulario inicial sobre su superficie clara. Sus usos pertenecen a esas parejas de texto o borde y fondo.
+No hay selector claro/oscuro ni detección de `prefers-color-scheme`. Se retiró el arranque de tema. Las preferencias de cookies y sus controles se conservan; el campo heredado `theme` del registro v2 solo mantiene la compatibilidad con pestañas antiguas y no modifica la apariencia.
 
 **The The Brand Palette Rule Rule.** Conserve los cinco colores de marca y los auxiliares de lectura existentes. No añada un acento naranja ni recoloree el logotipo.
 
@@ -256,7 +244,7 @@ El foco utiliza contorno de (3px), separado (5px): Limestone sobre oscuro y Burg
 
 ### Navigation and identity
 
-La navegación horizontal marca la página actual con una línea Burgundy. La cabecera es fija en todas las páginas. Al inicio de Home, Comercial y Residencial queda transparente sobre el video desde el borde superior, sin rectángulo sólido ni separador inferior; el sombreado del film mantiene el contraste. Al desplazarse, toma la superficie del tema. Las páginas de lectura utilizan esa superficie desde el inicio. El menú móvil es un diálogo lateral del tema activo con nombre accesible, enlaces Barlow, cierre y teléfono. El botón de tema permanece en la cabecera.
+La navegación horizontal marca la página actual con una línea Burgundy. La cabecera es fija en todas las páginas. Al inicio de Home, Comercial y Residencial queda transparente sobre el video desde el borde superior, sin rectángulo sólido ni separador inferior; el sombreado del film mantiene el contraste. Al desplazarse, toma el fondo oscuro o Ivory de la página. Las páginas de lectura utilizan su superficie desde el inicio. El menú móvil es un diálogo lateral oscuro con nombre accesible, enlaces Barlow, cierre y teléfono.
 
 La cabecera combina el símbolo oficial de Fachada abierta con el descriptor CONSTRUCTION en todos los anchos. El símbolo mide (78px) en escritorio, (64px) en navegación compacta, (54px) en móvil y (48px) hasta 360px; al desplazarse se reduce donde corresponde. La variante Ivory se mantiene sobre video y superficies oscuras; la oscura corresponde a superficies claras. El menú y el pie conservan las firmas SVG oficiales. Se mantienen las formas originales del símbolo y el mínimo de (48px), sin sustituirlo por el corte Small.
 
@@ -309,7 +297,7 @@ Con movimiento reducido se omiten las entradas JavaScript, se neutraliza el movi
 - Do conserve las parejas de texto/fondo y el foco visible en superficies claras y oscuras.
 - Do compruebe ambas lenguas en los mismos anchos, sin recortar títulos o etiquetas.
 - Do mantenga los tres fondos de video sin controles visibles, las flechas de los carruseles y el comportamiento de movimiento reducido.
-- Do aplique los temas globales mediante roles semánticos y persista preferencias solo con Necesarias aceptada.
+- Do conserve el contraste fijo por página y persista las preferencias de cookies solo con Necesarias aceptada.
 - Do diferencie imágenes conceptuales de obras documentadas en el contenido que las acompaña.
 
 ### Don't:
@@ -319,3 +307,8 @@ Con movimiento reducido se omiten las entradas JavaScript, se neutraliza el movi
 - Don't oculte contenido de forma permanente para preparar una animación.
 - Don't dependa del hover para comunicar una acción o revelar información necesaria.
 - Don't convierta esta extracción en una aprobación visual, de los socios o de cumplimiento de accesibilidad.
+
+
+### Ajuste de distribución — 2026-11-30
+
+En Home móvil, el cuestionario aparece después de un intervalo mayor bajo la introducción para dejar visible la construcción animada. Las portadas y videos de Comercial y Residencial permanecen intactos. About reúne los fundadores en dos columnas en escritorio y una en móvil, con márgenes de 24–40px entre grupos y una fila compacta para BBB. `residential-concept.webp` recupera la casa generada de la propuesta anterior; reemplaza la foto de exterior señalada por el usuario y mantiene su clasificación de concepto en la procedencia.

@@ -11,7 +11,6 @@ const links = [['commercial',t('Commercial','Comercial')],['residential',t('Resi
   <div class="header-inner">
     <a class="brand" href={pageUrl('home',lang)} aria-label={t('ACCP Construction home','Inicio ACCP Construction')}><span class="brand-mark" aria-hidden="true"><img class="brand-on-dark" src={`${base}assets/mark-light.svg`} alt="" width="256" height="256"/><img class="brand-on-light" src={`${base}assets/mark.svg`} alt="" width="256" height="256"/></span><span class="brand-descriptor">Construction</span></a>
     <nav class="desktop-nav" aria-label={t('Main navigation','Navegación principal')}>{links.map(([key,label])=><a href={pageUrl(key,lang)} aria-current={page===key?'page':undefined}>{label}</a>)}</nav>
-    <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label={t('Switch to light mode','Cambiar a modo claro')}><span class="theme-icon-light"><Icon name="sun" size={21}/></span><span class="theme-icon-dark"><Icon name="moon" size={21}/></span></button>
     <a class="button button-small header-cta" href={pageUrl('inquiry',lang)}>{t('Start your project','Iniciar mi proyecto')}<Icon name="diagonal" size={16}/></a>
     <button class="icon-button menu-trigger" data-open-menu aria-label={t('Open navigation','Abrir navegación')} aria-controls="mobile-nav"><Icon name="menu" size={27}/></button>
   </div>

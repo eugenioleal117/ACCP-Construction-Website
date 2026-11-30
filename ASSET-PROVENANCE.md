@@ -75,3 +75,10 @@ El sello no incorpora calificación. La página muestra A+ en texto separado y e
 Inter y Barlow Condensed se sirven desde `public/assets/fonts/`. Sus licencias SIL Open Font License 1.1 se conservan en `Inter-LICENSE.txt` y `Barlow-LICENSE.txt`, dentro de la misma carpeta. La publicación de este repositorio no concede una licencia abierta sobre la marca ni sobre las fotografías de ACCP.
 
 Los avisos sobre IA y medios conceptuales se reúnen en Declaraciones/Declarations, enlazado desde el pie después de Configurar cookies/Cookie settings. La selección y el contexto de las imágenes deben seguir diferenciando los conceptos de la actividad documentada de ACCP.
+
+
+## Revisión de vivienda — 2026-11-30
+
+`residential-concept.webp` (1536 × 1024) reutiliza, sin alteraciones, `ACCP-Proposal-4-Built-in-Precision/assets/florida-residence-v3.webp`. Es la casa conceptual generada con ImageGen de la propuesta anterior, documentada en su `ASSET-PROMPTS.md` (revisión 03). Sustituye la fotografía `residential-exterior.webp` en las entradas residenciales, los servicios y las áreas de servicio. Las imágenes `kitchen.webp` y `living.webp` mantienen su procedencia fotográfica original. La casa conceptual no acredita una obra ejecutada por ACCP; su naturaleza está cubierta por Declaraciones. No se modificaron los archivos de video ni sus posters de categoría.
+
+El sello oficial de BBB ya es vectorial y transparente, con viewBox ajustado a sus formas. La revisión retira el fondo blanco y el padding de su contenedor web; no recorta letras, altera sus colores ni cambia el SVG oficial.

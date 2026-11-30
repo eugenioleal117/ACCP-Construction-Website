@@ -5,7 +5,7 @@ const { lang = 'en' } = Astro.props;
 const t = (en, es) => lang === 'es' ? es : en;
 const paths = [
   { kind:'commercial', title:t(['Commercial','Construction'],['Construcción','Comercial']), caption:t('A place for your business to grow.','Un espacio para hacer crecer su negocio.'), detail:t('New buildings · Renovations · Tenant improvements','Edificios nuevos · Reformas · Adecuación de locales'), images:[['commercial-office.webp','50% 52%','50% 45%'],['commercial-warehouse.webp','50% 55%','55% 50%'],['commercial-restaurant.webp','50% 50%','50% 50%']] },
-  { kind:'residential', title:t(['Residential','Construction'],['Construcción','Residencial']), caption:t('A home that fits the way you live.','Una vivienda que acompaña su forma de vivir.'), detail:t('Custom homes · Renovations · Additions','Casas personalizadas · Renovaciones · Ampliaciones'), images:[['residential-exterior.webp','57% 52%','50% 40%'],['kitchen.webp','50% 48%','50% 50%'],['living.webp','50% 62%','50% 60%']] },
+  { kind:'residential', title:t(['Residential','Construction'],['Construcción','Residencial']), caption:t('A home that fits the way you live.','Una vivienda que acompaña su forma de vivir.'), detail:t('Custom homes · Renovations · Additions','Casas personalizadas · Renovaciones · Ampliaciones'), images:[['residential-concept.webp','50% 52%','50% 50%'],['kitchen.webp','50% 48%','50% 50%'],['living.webp','50% 62%','50% 60%']] },
 ];
 ---
 <section class="pathways" aria-label={t('Choose your construction path','Elija su categoría de construcción')}>

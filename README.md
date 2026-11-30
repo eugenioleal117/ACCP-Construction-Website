@@ -31,7 +31,7 @@ Comercial y Residencial tienen recorridos diferentes dentro del mismo sistema vi
 - `src/lib/site.js`: rutas y enlaces con la base del proyecto.
 - `src/components/`: navegación, formulario de demostración, videos y contenido bilingüe.
 - `src/scripts/main.js`: interacción del navegador; `preferences.js` gestiona consentimiento y tema, y `home-media.js` controla los fondos animados.
-- `src/styles/global.css`: estilos base, adaptación móvil y movimiento; `themes.css` define las superficies semánticas de ambos temas.
+- `src/styles/global.css`: estilos base, adaptación móvil y movimiento; `themes.css` conserva los refinamientos de cabecera fija, portadas y distribución responsive. Los colores se fijan por página, sin selector de apariencia.
 - `public/assets/`: imágenes, videos, logos y fuentes.
 
 La procedencia y las limitaciones del material visual se describen en [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md). Los conceptos comerciales y los timelapses no representan obras terminadas de ACCP.

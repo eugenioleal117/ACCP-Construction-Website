@@ -13,10 +13,10 @@ const founders = [
 ];
 ---
 
-<section class="wrap about-opening section-space" aria-labelledby="about-title">
+<section class="wrap about-opening" aria-labelledby="about-title">
   <div class="two-column">
     <h1 id="about-title" data-heading-reveal>{t('The people behind the work.', 'Las personas detrás del trabajo.')}</h1>
-    <div>
+    <div class="about-intro-copy">
       <p class="large-copy">{t('A direct relationship with the people responsible for your project.', 'Una relación directa con las personas responsables de su proyecto.')}</p>
       <p>{t('ACCP Construction Corp. is based in Cape Coral and serves residential and commercial clients across Southwest Florida. Our owners stay involved in the work and keep you informed about the decisions ahead.', 'ACCP Construction Corp. tiene su base en Cape Coral y atiende proyectos residenciales y comerciales en el suroeste de Florida. Nuestros propietarios participan en la obra y le mantienen informado sobre las decisiones que vienen.')}</p>
       <License lang={lang}/>
@@ -26,7 +26,7 @@ const founders = [
   <p class="small-copy">{t('Residential renovation work.', 'Trabajos de renovación residencial.')}</p>
 </section>
 
-<section class="wrap founder-section section-space two-column" aria-labelledby="founders-title">
+<section class="wrap founder-section" aria-labelledby="founders-title">
   <h2 id="founders-title">{t('Meet our founders.', 'Conozca a nuestros fundadores.')}</h2>
   <div class="founder-list">
     {founders.map((founder) => (
@@ -38,7 +38,7 @@ const founders = [
   </div>
 </section>
 
-<section class="wrap about-history section-space two-column" aria-labelledby="history-title">
+<section class="wrap about-history two-column" aria-labelledby="history-title">
   <div>
     <h2 id="history-title">{t('Our history.', 'Nuestra historia.')}</h2>
     <p>{t('ACCP Construction Corp. was incorporated in Florida on February 1, 2023.', 'ACCP Construction Corp. se constituyó en Florida el 1 de febrero de 2023.')}</p>
@@ -48,14 +48,57 @@ const founders = [
   <img class="about-photo" src={asset('construction.webp')} alt={t('Residential interior during construction', 'Interior de una vivienda durante la obra')} width="1400" height="1050" loading="lazy" />
 </section>
 
-<section class="wrap trust-profile section-space" aria-labelledby="trust-title">
+<section class="wrap trust-profile" aria-labelledby="trust-title">
   <a class="trust-seal" href={bbbProfile} target="_blank" rel="noopener noreferrer" aria-label={t("View ACCP Construction Corp.'s BBB profile", 'Ver el perfil de ACCP Construction Corp. en BBB')}>
     <img src={asset('bbb-accredited.svg')} alt={t('BBB Accredited Business seal', 'Sello de empresa acreditada por BBB')} width="320" height="123" loading="lazy" />
   </a>
   <div>
     <h2 id="trust-title">{t('BBB Accredited Business', 'Empresa acreditada por BBB')}</h2>
-    <p><strong>{t('A+ rating', 'Calificación A+')}</strong></p>
-    <p>{t('Accredited since October 30, 2024.', 'Acreditada desde el 30 de octubre de 2024.')}</p>
+    <p class="trust-status"><strong>{t('A+ rating', 'Calificación A+')}</strong><span>{t('Accredited since October 30, 2024.', 'Acreditada desde el 30 de octubre de 2024.')}</span></p>
     <a class="text-link" href={bbbProfile} target="_blank" rel="noopener noreferrer">{t('View our BBB profile', 'Ver nuestro perfil en BBB')}<Icon name="diagonal" size={20} /></a>
   </div>
 </section>
+
+<style>
+  .about-opening{padding-top:clamp(32px,4vw,56px)}
+  .about-opening .two-column{gap:clamp(28px,4vw,60px);margin-bottom:28px;align-items:start}
+  .about-opening h1{margin-bottom:0}
+  .about-intro-copy>p:not(.large-copy){color:var(--muted)}
+  .about-opening>.about-photo{height:clamp(280px,31vw,420px)}
+  .about-opening>.small-copy{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+
+  .founder-section{padding-top:28px}
+  .founder-section>h2,.about-history h2{font-size:clamp(32px,3.4vw,46px);margin-bottom:18px}
+  .founder-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:100%;border-block:1px solid var(--line)}
+  .founder-entry,.founder-entry:last-child{padding:20px 0;border:0}
+  .founder-entry h3{font-size:clamp(28px,2.5vw,36px);margin-bottom:6px}
+  .founder-role{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+
+  .about-history{padding-top:40px;gap:clamp(28px,4vw,60px);align-items:center}
+  .about-history p{color:var(--muted)}
+  .about-history .text-link{margin-top:4px}
+  .about-history>.about-photo{height:340px}
+
+  .trust-profile{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:center;margin-top:40px;padding-block:28px 40px;border-top:1px solid var(--line)}
+  .trust-seal{display:block;width:100%;max-width:180px}
+  .trust-seal img{width:100%;height:auto}
+  .trust-profile h2{font-size:32px;margin-bottom:12px;max-width:none}
+  .trust-status{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px;color:var(--muted);font-size:14px;line-height:1.5}
+  .trust-status strong{font-size:20px;font-weight:600;color:var(--ink)}
+  .trust-profile .text-link{margin-top:0;font-size:14px;padding-bottom:6px}
+
+  @media(max-width:650px){
+    .about-opening{padding-top:32px}
+    .about-opening .two-column{gap:20px;margin-bottom:24px}
+    .about-opening>.about-photo{height:280px}
+    .founder-section{padding-top:24px}
+    .founder-list{grid-template-columns:1fr;gap:0}
+    .founder-entry+.founder-entry{border-top:1px solid var(--line)}
+    .founder-entry,.founder-entry:last-child{padding-block:16px}
+    .about-history{grid-template-columns:1fr;gap:24px;padding-top:28px}
+    .about-history>.about-photo{height:280px}
+    .trust-profile{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px;padding-block:24px 32px}
+    .trust-seal{max-width:160px}
+    .trust-profile h2{font-size:30px}
+  }
+</style>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T04:44:17.129Z",
+  "generatedAt": "2026-11-30T21:25:04.418Z",
   "title": "Design System: ACCP Construction",
   "extensions": {
     "colorMeta": {
@@ -320,13 +320,13 @@
       },
       {
         "name": "commercial-photo-interval",
-        "value": "6000ms",
-        "purpose": "Rotación de fondo de categoría con controles anterior/siguiente; respeta visibilidad y preferencias de movimiento."
+        "value": "4000ms",
+        "purpose": "Rotación automática de fondo cada 4 segundos con controles anterior/siguiente; respeta visibilidad y movimiento reducido. El puntero no suspende la rotación; el foco de teclado puede suspenderla mientras se usa el control."
       },
       {
         "name": "residential-photo-interval",
-        "value": "6000ms",
-        "purpose": "Rotación de fondo de categoría con controles anterior/siguiente; respeta visibilidad y preferencias de movimiento."
+        "value": "4000ms",
+        "purpose": "Rotación automática de fondo cada 4 segundos con controles anterior/siguiente; respeta visibilidad y movimiento reducido. El puntero no suspende la rotación; el foco de teclado puede suspenderla mientras se usa el control."
       },
       {
         "name": "ambient-films",
@@ -383,8 +383,8 @@
       "name": "Outline button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Primitiva de contorno representada sobre claro; en la aplicación sigue los roles del tema activo, incluido el diálogo de preferencias.",
-      "html": "<button class=\"ds-button ds-button-outline\" type=\"button\">Reject optional</button>",
+      "description": "Primitiva de contorno sobre una superficie clara; los avisos y el diálogo de preferencias conservan Ivory con texto Midnight.",
+      "html": "<button class=\"ds-button ds-button-outline\" type=\"button\">Reject all</button>",
       "css": ".ds-button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;padding:14px 23px;background:var(--burgundy,#8a3444);color:var(--ivory,#f4f1ea);border:1px solid var(--burgundy,#8a3444);border-radius:3px;font:600 14px/1.35 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color 180ms ease-out,transform 150ms ease-out}.ds-button:active{transform:scale(.98)}.ds-button:focus-visible{outline:3px solid var(--limestone,#d8cbb7);outline-offset:5px}.ds-button:disabled{cursor:not-allowed;opacity:.5}@media(hover:hover) and (pointer:fine){.ds-button:hover{background:#712838;border-color:#712838}}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}.ds-button-outline{background:transparent;border-color:currentColor;color:var(--midnight,#0e2233)}.ds-button-outline:focus-visible{outline-color:var(--burgundy,#8a3444)}@media(hover:hover) and (pointer:fine){.ds-button-outline:hover{background:var(--midnight,#0e2233);color:var(--ivory,#f4f1ea);border-color:var(--midnight,#0e2233)}}"
     },
     {
@@ -399,7 +399,7 @@
       "name": "Text field",
       "kind": "input",
       "refersTo": "input-field",
-      "description": "Muestra de la primitiva clara con etiqueta y borde fino. La aplicación resuelve fondo, texto, borde y foco con los roles del tema activo.",
+      "description": "Campo del cuestionario sobre superficie Ivory, con fondo White, texto Midnight, borde fino y foco Burgundy. El fragmento incluye sus colores y sus estados de foco.",
       "html": "<label class=\"ds-field\">City or ZIP code<input class=\"ds-input\" type=\"text\" placeholder=\"For example, Fort Myers\" autocomplete=\"off\"/></label>",
       "css": ".ds-field{display:flex;flex-direction:column;gap:9px;color:var(--midnight,#0e2233);font:500 12px/1.65 Inter,Arial,sans-serif;min-width:0}.ds-input{width:100%;min-width:0;padding:13px 12px;border:1px solid #9aa8ac;border-radius:2px;color:var(--midnight,#0e2233);background:var(--white,#fff);font:400 16px/1.5 Inter,Arial,sans-serif;min-height:49px;caret-color:var(--burgundy,#8a3444)}.ds-input::placeholder{color:#69777e;font-size:13px;opacity:1}.ds-input:focus-visible{outline:3px solid var(--burgundy,#8a3444);outline-offset:5px}"
     },
@@ -407,7 +407,7 @@
       "name": "Desktop navigation",
       "kind": "nav",
       "refersTo": "navigation-link",
-      "description": "Primitiva de enlaces con estado actual y foco visible. La cabecera real es fija, usa el tema activo y queda transparente sobre los tres heroes; incluye selector de tema y descriptor CONSTRUCTION.",
+      "description": "Primitiva autocontenida de enlaces sobre Midnight con estado actual y foco visible. La cabecera real es fija y conserva CONSTRUCTION: transparente sobre los tres videos al inicio, oscura sobre páginas Midnight e Ivory sobre páginas de lectura al desplazarse. No incluye selector de apariencia.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-nav-link\" href=\"#ds-commercial\" aria-current=\"page\">Commercial</a><a class=\"ds-nav-link\" href=\"#ds-residential\">Residential</a><a class=\"ds-nav-link\" href=\"#ds-process\">Our process</a></nav>",
       "css": ".ds-nav{display:flex;gap:clamp(18px,2.2vw,36px);align-items:center;background:var(--midnight,#0e2233);color:var(--ivory,#f4f1ea);font-family:Inter,Arial,sans-serif}.ds-nav-link{font-size:13px;line-height:1.65;white-space:nowrap;padding:15px 0;position:relative;color:inherit;text-decoration:none}.ds-nav-link::after{content:\"\";height:2px;background:var(--burgundy,#8a3444);position:absolute;bottom:6px;left:0;right:0;transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-nav-link[aria-current=page]::after{transform:scaleX(1)}.ds-nav-link:focus-visible{outline:3px solid var(--limestone,#d8cbb7);outline-offset:5px}@media(hover:hover) and (pointer:fine){.ds-nav-link:hover::after{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.ds-nav-link::after{transition-duration:.01ms}}"
     },
@@ -446,14 +446,13 @@
   ],
   "narrative": {
     "northStar": "Fachada abierta",
-    "overview": "La identidad Fachada abierta conserva Midnight, Structural Blue, Ivory, Limestone y Burgundy. Barlow Condensed da escala a los títulos e Inter organiza lectura y controles. Las fotografías ocupan campos amplios y los servicios se presentan mediante filas con separadores, con una variante fotográfica para los tres destacados de Inicio.\n\nLos temas son globales: claro con Ivory y Limestone, oscuro con Midnight y Structural Blue. El arranque sigue la preferencia del sistema y la cabecera permite cambiarlo. Los tres heroes usan video silencioso desde el borde superior, sin controles visibles ni banners separados; la cabecera fija es transparente al inicio de esos videos y toma la superficie del tema al desplazarse. CONSTRUCTION permanece visible junto al símbolo oficial en todos los anchos.\n\nEstado: demostración con refinamientos solicitados para revisión de los socios. No atribuye aprobación definitiva, cumplimiento legal ni verificación en dispositivos reales. Los tokens y fragmentos describen primitivas; themes.css aplica los roles semánticos de la aplicación. Las rampas del visor no son nuevas tintas de marca.",
+    "overview": "La identidad Fachada abierta se expresa mediante planos de Midnight y Structural Blue, superficies claras de Ivory y Limestone y acentos Burgundy para las acciones. Los títulos condensados dan escala a la arquitectura; Inter organiza las explicaciones y los controles. Las fotografías ocupan campos amplios y el contenido de servicios se ordena mediante filas y separadores. La combinación de colores se fija por página: Home y Comercial usan Midnight con bandas Ivory; Residencial, About y las páginas de lectura usan Ivory. El pie y el menú móvil permanecen oscuros, el cuestionario inicial usa Structural Blue y los avisos y formularios usan Ivory. No hay selector de apariencia.\n\nEl sistema utiliza esquinas casi rectas, iconos de trazo fino y profundidad concentrada en las imágenes y los elementos flotantes. El movimiento acompaña el acceso a contenido o confirma una interacción. Las entradas de título y los desplazamientos de imágenes respetan movimiento reducido; el contenido permanece visible sin depender de la animación.\n\nEstado: demostración con refinamientos solicitados por el usuario para revisión de los socios. Esta documentación no atribuye aprobación definitiva ni verificación en dispositivos reales. Los colores auxiliares describen la interfaz existente. Las rampas tonales del sidecar son muestras derivadas para el visor, no nuevas tintas autorizadas.",
     "keyCharacteristics": [
-      "Temas globales claro y oscuro con superficies semánticas de la paleta ACCP.",
+      "Contraste entre superficies arquitectónicas oscuras y zonas claras de lectura.",
       "Barlow Condensed para títulos e Inter para texto y controles.",
-      "Campos fotográficos, filas con separadores y tres portadas cinematográficas.",
-      "Acciones Burgundy y foco visible según la superficie.",
-      "Cabecera fija con CONSTRUCTION visible y contacto junto a los datos de empresa en móvil.",
-      "Consentimiento editable, movimiento reducido y demostración sin envíos reales."
+      "Filas editoriales con separadores finos y fotografías sin marcos ornamentales.",
+      "Acciones Burgundy y foco visible que cambia según el fondo.",
+      "Composición adaptable con controles nativos y movimiento reducido."
     ],
     "rules": [
       {
@@ -470,11 +469,6 @@
         "name": "The Tonal Depth Rule",
         "body": "Mantenga plano el contenido ordinario. Reserve las sombras de interfaz para el contacto flotante y el aviso de cookies; las fotografías utilizan su propia capa de contraste.",
         "section": "elevation"
-      },
-      {
-        "name": "The Global Theme Rule",
-        "body": "Aplique el modo claro u oscuro a todas las páginas mediante roles de superficie, texto, campos y foco. El sistema decide el tema inicial; ninguna categoría impone un modo. Solo Necesarias aceptada permite guardar consentimiento y tema en accp-demo-preferences-v2.",
-        "section": "colors"
       }
     ],
     "dos": [
@@ -483,7 +477,7 @@
       "Do conserve las parejas de texto/fondo y el foco visible en superficies claras y oscuras.",
       "Do compruebe ambas lenguas en los mismos anchos, sin recortar títulos o etiquetas.",
       "Do mantenga los tres fondos de video sin controles visibles, las flechas de los carruseles y el comportamiento de movimiento reducido.",
-      "Do aplique los temas globales mediante roles semánticos y persista preferencias solo con Necesarias aceptada.",
+      "Do conserve el contraste fijo por página y persista las preferencias de cookies solo con Necesarias aceptada.",
       "Do diferencie imágenes conceptuales de obras documentadas en el contenido que las acompaña."
     ],
     "donts": [

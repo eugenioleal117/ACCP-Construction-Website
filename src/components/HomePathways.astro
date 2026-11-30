@@ -9,7 +9,7 @@ const paths = [
 ];
 ---
 <section class="pathways" aria-label={t('Choose your construction path','Elija su categoría de construcción')}>
-  {paths.map(path => <article class={`pathway pathway-${path.kind}`} data-pathway-carousel data-kind={path.kind} data-interval="6000" aria-labelledby={`pathway-${path.kind}-title`}>
+  {paths.map(path => <article class={`pathway pathway-${path.kind}`} data-pathway-carousel data-kind={path.kind} data-interval="4000" aria-labelledby={`pathway-${path.kind}-title`}>
     <a class="pathway-link" href={pageUrl(path.kind,lang)}>
       <div class="pathway-slides" aria-hidden="true">{path.images.map(([file,desktop,mobile],i) => <img src={i===0?`${base}assets/${file}`:undefined} data-src={i===0?undefined:`${base}assets/${file}`} data-slide class:list={[{'is-active':i===0}]} style={`--position-desktop:${desktop};--position-mobile:${mobile}`} width="1448" height="1086" alt="" loading={i===0?'lazy':undefined} decoding="async"/>)}</div>
       <div class="pathway-shade" aria-hidden="true"></div>

@@ -222,7 +222,7 @@ El foco utiliza contorno de (3px), separado (5px): Limestone sobre oscuro y Burg
 
 ### Navigation and identity
 
-La navegación horizontal marca la página actual con una línea Burgundy. El menú móvil es un diálogo lateral Midnight con nombre accesible, enlaces Barlow, cierre y teléfono. Su comportamiento nativo y apoyo JavaScript permiten cerrar y restaurar el foco; queda pendiente la verificación visual y de teclado.
+La navegación horizontal marca la página actual con una línea Burgundy. En la portada, la cabecera es transparente y absoluta sobre el video desde el borde superior, sin rectángulo sólido ni separador inferior. El sombreado superior del film mantiene el contraste del logo y los enlaces. Las otras páginas conservan sus cabeceras. El menú móvil es un diálogo lateral Midnight con nombre accesible, enlaces Barlow, cierre y teléfono. Su comportamiento nativo y apoyo JavaScript permiten cerrar y restaurar el foco; queda pendiente la verificación visual y de teclado.
 
 La firma horizontal oficial mide (240px) en cabecera de escritorio, menú y pie. Hasta (900px), la cabecera utiliza el monograma completo oficial de (64 × 64px), oscuro o Ivory según el fondo. Se conservan los mínimos del manual: (240px) para la horizontal y (48px) para el monograma completo. No se utiliza el corte Small a ese tamaño. La comprobación del espacio de protección (1 X desde la tinta visible) sobre el resultado renderizado sigue pendiente.
 
@@ -238,9 +238,13 @@ El panel Ivory organiza tres pasos con títulos que reciben el foco y progreso c
 
 Las categorías utilizan radios nativos. Su selección aplica un campo azul grisáceo local y borde Structural Blue. Las casillas de privacidad y marketing comienzan sin seleccionar. El recorrido pertenece al demo y no realiza envíos.
 
+El primer paso de la portada conserva su superficie Structural Blue, con un ancho de escritorio de (430px) y padding de (32px). La región “Southwest Florida” se sitúa debajo del cuadro del cuestionario. El ancho y los espacios se ajustan en pantallas estrechas; el formulario se apila debajo del eslogan en móvil.
+
 ### Films and floating layers
 
-Las dos películas de categoría tienen una barra Structural Blue y un control con etiqueta dinámica de reproducir o pausar, sin `aria-pressed`. La portada incorpora un tercer timelapse comercial independiente, en una superficie de mayor altura con recorte `cover`, capa Midnight de contraste y control de reproducción abajo a la izquierda. El encabezado y el primer paso del cuestionario conservan sus textos y posiciones relativas; en móvil se apilan. El script considera visibilidad, ahorro de datos y movimiento reducido para la reproducción automática; conserva el control explícito del usuario. El formato móvil utiliza `object-fit: contain`.
+Las dos películas de categoría tienen una barra Structural Blue y un control con etiqueta dinámica de reproducir o pausar, sin `aria-pressed`. La portada incorpora un tercer timelapse comercial independiente, en una superficie de mayor altura con recorte `cover`, capa Midnight de contraste y control de reproducción abajo a la izquierda. El film se extiende detrás de la cabecera transparente. Su altura y el espacio superior del contenido incluyen la altura de navegación para que el eslogan y el cuestionario no queden ocultos. El script considera visibilidad, ahorro de datos y movimiento reducido para la reproducción automática; conserva el control explícito del usuario. Las películas de categoría utilizan `object-fit: contain` en móvil; el fondo de portada conserva `cover`.
+
+Las entradas Comercial y Residencial comparten ancho, altura, padding y alineación central. La fila usa dos columnas iguales (50/50); en móvil se apila y mantiene la misma altura para ambos paneles. El 60/40 corresponde a la prioridad comercial del negocio, no a las dimensiones de estas entradas. Los textos aprobados y los enlaces a cada categoría permanecen.
 
 El grupo de contacto flota a la derecha y se ensancha en móvil. Se oculta mientras aparece el aviso de cookies. Aviso y preferencias comparten superficie Ivory, botones principales y secundarios y un acceso posterior para cambiar la decisión.
 
@@ -248,7 +252,7 @@ El grupo de contacto flota a la derecha y se ensancha en móvil. Se oculta mient
 
 Web Animations API e IntersectionObserver ejecutan las entradas de título con duración de (720ms) y escalonamiento de (90ms) por línea. En la portada, cada una de las dos líneas interiores (`data-line`) tiene un envoltorio (`line-mask`) con `overflow: hidden`; la línea se desplaza desde (100px) dentro de esa máscara. Los demás encabezados utilizan (28px). Los bloques que entran después de cargar utilizan (24px); los ya visibles no reciben ese efecto. Las imágenes responden al hover con escala (1.04).
 
-Los fondos de Comercial y Residencial alternan tres imágenes por categoría con una disolvencia de (1000ms), a intervalos de (6500ms) y (7800ms). Los textos no se desplazan ni cambian con la imagen. Los controles de pausa y siguiente son botones nativos separados del enlace de navegación. Solo se muestra una nueva foto después de cargarla. El video y las secuencias automáticas se detienen fuera de pantalla o con la pestaña oculta. Las preferencias de movimiento reducido y ahorro de datos comienzan con una imagen fija; el usuario puede iniciar la reproducción.
+Los fondos de Comercial y Residencial alternan tres imágenes por categoría con una disolvencia de (1000ms), a intervalos de (6000ms) en ambos paneles. Los textos no se desplazan ni cambian con la imagen. Las flechas de imagen anterior y siguiente son botones nativos separados del enlace de navegación; no hay botón de pausa en los carruseles. El puntero sobre un panel no suspende la rotación; el foco visible de teclado puede suspenderla mientras se opera el control. Solo se muestra una nueva foto después de cargarla. El video y las secuencias automáticas se detienen fuera de pantalla o con la pestaña oculta. Las preferencias de movimiento reducido y ahorro de datos desactivan la rotación automática; las flechas permiten cambiar de imagen manualmente. El hero conserva su control de reproducir o pausar.
 
 Con movimiento reducido se omiten las entradas JavaScript, se neutraliza el movimiento de imagen y se reducen las transiciones CSS. El contenido permanece visible sin estas APIs. `extensions.motion` conserva curvas y duraciones; esta documentación no atribuye una biblioteca React al código actual.
 
@@ -260,7 +264,7 @@ Con movimiento reducido se omiten las entradas JavaScript, se neutraliza el movi
 - Do mantenga la firma horizontal a 240 px y el monograma completo móvil a 64 px, con el espacio de protección de la marca.
 - Do conserve las parejas de texto/fondo y el foco visible en superficies claras y oscuras.
 - Do compruebe ambas lenguas en los mismos anchos, sin recortar títulos o etiquetas.
-- Do conserve los controles de pausa y el comportamiento de movimiento reducido.
+- Do conserve los controles de reproducción de los videos, las flechas de los carruseles y el comportamiento de movimiento reducido.
 - Do diferencie imágenes conceptuales de obras documentadas en el contenido que las acompaña.
 
 ### Don't:

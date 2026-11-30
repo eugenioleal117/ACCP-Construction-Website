@@ -35,7 +35,7 @@ La preparación para la web convirtió las trece imágenes a WebP con calidad 80
 
 La entrada Comercial reutiliza `commercial-office.webp`, `commercial-warehouse.webp` y `commercial-restaurant.webp`, en ese orden. Los tres mantienen su clasificación de conceptos comerciales generados con IA. La entrada Residencial reutiliza `residential-exterior.webp`, `kitchen.webp` y `living.webp`, fotografías aportadas por ACCP con las correcciones descritas arriba. La rotación no cambia su procedencia ni acredita proyectos nuevos.
 
-Los fondos cambian cada 6,5 segundos en Comercial y 7,8 segundos en Residencial, con controles de pausa y siguiente imagen. Los textos permanecen fijos. Con movimiento reducido o ahorro de datos detectado se muestra un fondo estático.
+Los fondos cambian automáticamente cada 6 segundos en ambas categorías, con flechas de imagen anterior y siguiente y sin botón de pausa. Los paneles tienen las mismas dimensiones y el contenido centrado; los textos permanecen fijos. El puntero no suspende la rotación. El foco de teclado puede suspenderla temporalmente; con movimiento reducido o ahorro de datos detectado no hay rotación automática. Las flechas conservan el cambio manual de imagen. La presentación no recorta ni modifica los archivos originales; utiliza el encuadre del contenedor mediante CSS.
 
 ## Videos
 

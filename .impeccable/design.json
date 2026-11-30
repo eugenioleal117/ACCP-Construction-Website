@@ -320,13 +320,13 @@
       },
       {
         "name": "commercial-photo-interval",
-        "value": "6500ms",
+        "value": "6000ms",
         "purpose": "Intervalo de fondo comercial, cuando la sección está visible y se permite movimiento."
       },
       {
         "name": "residential-photo-interval",
-        "value": "7800ms",
-        "purpose": "Intervalo residencial independiente."
+        "value": "6000ms",
+        "purpose": "Intervalo de fondo residencial, igual al comercial; ambos respetan visibilidad y preferencias de movimiento."
       }
     ],
     "breakpoints": [
@@ -462,7 +462,7 @@
       "Do mantenga la firma horizontal a 240 px y el monograma completo móvil a 64 px, con el espacio de protección de la marca.",
       "Do conserve las parejas de texto/fondo y el foco visible en superficies claras y oscuras.",
       "Do compruebe ambas lenguas en los mismos anchos, sin recortar títulos o etiquetas.",
-      "Do conserve los controles de pausa y el comportamiento de movimiento reducido.",
+      "Do conserve los controles de reproducción de los videos, las flechas de los carruseles y el comportamiento de movimiento reducido.",
       "Do diferencie imágenes conceptuales de obras documentadas en el contenido que las acompaña."
     ],
     "donts": [

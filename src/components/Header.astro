@@ -6,7 +6,7 @@ const t = (en, es) => lang === 'es' ? es : en;
 const links = [['commercial',t('Commercial','Comercial')],['residential',t('Residential','Residencial')],['process',t('Our process','Nuestro proceso')],['about',t('About ACCP','Sobre ACCP')]];
 ---
 <a class="skip-link" href="#main">{t('Skip to content','Ir al contenido')}</a>
-<header class:list={['site-header', { 'header-light': light }]}>
+<header class:list={['site-header', { 'header-light': light, 'header-overlay': page === 'home' }]}>
   <div class="header-inner">
     <a class="brand" href={pageUrl('home',lang)} aria-label={t('ACCP Construction home','Inicio ACCP Construction')}><picture><source media="(max-width: 900px)" srcset={`${base}assets/${light?'mark.svg':'mark-light.svg'}`}/><img src={`${base}assets/logo-${light ? 'dark' : 'light'}.svg`} alt="ACCP Construction" width="600" height="256" loading="eager" /></picture></a>
     <nav class="desktop-nav" aria-label={t('Main navigation','Navegación principal')}>{links.map(([key,label])=><a href={pageUrl(key,lang)} aria-current={page===key?'page':undefined}>{label}</a>)}</nav>

@@ -40,7 +40,9 @@ La procedencia y las limitaciones del material visual se describen en [ASSET-PRO
 
 La portada incorpora `hero-commercial-timelapse.mp4`, un tercer video conceptual independiente de los dos videos de categoría, que se conservan. Muestra la construcción de unas oficinas modernas de dos plantas con cubierta plana. Dura 20,04 segundos y su exportación web mide 1344 × 768 y pesa 3,75 MB. Conserva la marca de HeyGen; no es una entrega en 1080p. Su póster es `hero-commercial-poster.jpg`.
 
-Las entradas Comercial y Residencial rotan únicamente sus fondos, manteniendo los títulos, textos y tipografías. Comercial alterna oficinas, almacén y restaurante cada 6,5 segundos; Residencial alterna exterior, cocina y sala cada 7,8 segundos. Cada entrada tiene controles de pausa y siguiente imagen. Con movimiento reducido o ahorro de datos detectado, los fondos permanecen estáticos.
+La cabecera de inicio es transparente y se superpone al video, que comienza desde el borde superior. Un sombreado gradual mantiene legibles el logo y la navegación. El cuestionario inicial es un poco más ancho y muestra “Southwest Florida” debajo del cuadro. Las cabeceras de las demás páginas conservan su presentación.
+
+Las entradas Comercial y Residencial ocupan dos columnas del mismo ancho y altura, con contenido centrado; en móvil se apilan con las mismas dimensiones entre sí. Esta composición 50/50 no modifica la prioridad comercial 60/40 del negocio. Comercial alterna oficinas, almacén y restaurante; Residencial alterna exterior, cocina y sala. Ambos fondos cambian automáticamente cada 6 segundos, manteniendo los títulos, textos y tipografías. Cada entrada tiene únicamente flechas de imagen anterior y siguiente, separadas del enlace a la categoría. El puntero sobre el panel no detiene la rotación; el foco de teclado puede suspenderla mientras se opera el control. La rotación automática se detiene fuera de pantalla, con la pestaña oculta, movimiento reducido o ahorro de datos. Las flechas permiten cambiar de imagen manualmente.
 
 ## Alcance de la demostración
 

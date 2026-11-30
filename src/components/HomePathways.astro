@@ -4,19 +4,19 @@ import { base, pageUrl } from '../lib/site.js';
 const { lang = 'en' } = Astro.props;
 const t = (en, es) => lang === 'es' ? es : en;
 const paths = [
-  { kind:'commercial', interval:6500, title:t(['Commercial','Construction'],['Construcción','Comercial']), caption:t('A place for your business to grow.','Un espacio para hacer crecer su negocio.'), detail:t('New buildings · Renovations · Tenant improvements','Edificios nuevos · Reformas · Adecuación de locales'), images:[['commercial-office.webp','50% 52%','50% 45%'],['commercial-warehouse.webp','50% 55%','55% 50%'],['commercial-restaurant.webp','50% 50%','50% 50%']] },
-  { kind:'residential', interval:7800, title:t(['Residential','Construction'],['Construcción','Residencial']), caption:t('A home that fits the way you live.','Una vivienda que acompaña su forma de vivir.'), detail:t('Custom homes · Renovations · Additions','Casas personalizadas · Renovaciones · Ampliaciones'), images:[['residential-exterior.webp','57% 52%','50% 40%'],['kitchen.webp','50% 48%','50% 50%'],['living.webp','50% 62%','50% 60%']] },
+  { kind:'commercial', title:t(['Commercial','Construction'],['Construcción','Comercial']), caption:t('A place for your business to grow.','Un espacio para hacer crecer su negocio.'), detail:t('New buildings · Renovations · Tenant improvements','Edificios nuevos · Reformas · Adecuación de locales'), images:[['commercial-office.webp','50% 52%','50% 45%'],['commercial-warehouse.webp','50% 55%','55% 50%'],['commercial-restaurant.webp','50% 50%','50% 50%']] },
+  { kind:'residential', title:t(['Residential','Construction'],['Construcción','Residencial']), caption:t('A home that fits the way you live.','Una vivienda que acompaña su forma de vivir.'), detail:t('Custom homes · Renovations · Additions','Casas personalizadas · Renovaciones · Ampliaciones'), images:[['residential-exterior.webp','57% 52%','50% 40%'],['kitchen.webp','50% 48%','50% 50%'],['living.webp','50% 62%','50% 60%']] },
 ];
 ---
 <section class="pathways" aria-label={t('Choose your construction path','Elija su categoría de construcción')}>
-  {paths.map(path => <article class={`pathway pathway-${path.kind}`} data-pathway-carousel data-kind={path.kind} data-interval={path.interval} aria-labelledby={`pathway-${path.kind}-title`}>
+  {paths.map(path => <article class={`pathway pathway-${path.kind}`} data-pathway-carousel data-kind={path.kind} data-interval="6000" aria-labelledby={`pathway-${path.kind}-title`}>
     <a class="pathway-link" href={pageUrl(path.kind,lang)}>
       <div class="pathway-slides" aria-hidden="true">{path.images.map(([file,desktop,mobile],i) => <img src={i===0?`${base}assets/${file}`:undefined} data-src={i===0?undefined:`${base}assets/${file}`} data-slide class:list={[{'is-active':i===0}]} style={`--position-desktop:${desktop};--position-mobile:${mobile}`} width="1448" height="1086" alt="" loading={i===0?'lazy':undefined} decoding="async"/>)}</div>
       <div class="pathway-shade" aria-hidden="true"></div>
-      <div class="pathway-content"><h2 id={`pathway-${path.kind}-title`}>{path.title[0]}<br/>{path.title[1]}</h2><p>{path.caption}</p><span class="round-arrow"><Icon name="diagonal" size={31}/></span><div class="pathway-detail">{path.detail}</div></div>
+      <div class="pathway-content"><h2 id={`pathway-${path.kind}-title`}>{path.title[0]}<br/>{path.title[1]}</h2><p>{path.caption}</p><div class="pathway-detail">{path.detail}</div></div>
     </a>
     <div class="pathway-controls">
-      <button class="media-icon-button" type="button" data-rotation-toggle aria-label={t(`Pause ${path.kind} images`,`Pausar imágenes ${path.kind==='commercial'?'comerciales':'residenciales'}`)} hidden><span data-play-icon hidden><Icon name="play" size={16}/></span><span data-pause-icon><Icon name="pause" size={16}/></span></button>
+      <button class="media-icon-button" type="button" data-prev-slide aria-label={t(`Previous ${path.kind} image`,`Imagen ${path.kind==='commercial'?'comercial':'residencial'} anterior`)} hidden><Icon name="arrow" size={19} class="previous-arrow"/></button>
       <button class="media-icon-button" type="button" data-next-slide aria-label={t(`Next ${path.kind} image`,`Siguiente imagen ${path.kind==='commercial'?'comercial':'residencial'}`)} hidden><Icon name="arrow" size={19}/></button>
     </div>
   </article>)}

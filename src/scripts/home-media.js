@@ -45,9 +45,8 @@ const localUrl = (value) => {
 /* Hero timelapse */
 function initHero(section) {
   const video = $('video[data-hero-video]', section);
-  const sources = video ? $$('source[data-src]', video) : [];
-  const urls = sources.map((source) => localUrl(source.dataset.src));
-  if (!video || !sources.length || urls.some((url) => !url)) return; // poster stays as the static image
+  const url = video && localUrl(video.dataset.src);
+  if (!video || !url) return; // poster stays as the static image
   const button = $('button[data-hero-toggle]', section);
   const label = button && $('[data-video-label]', button);
   const playIcon = button && $('[data-play-icon]', button);
@@ -84,7 +83,7 @@ function initHero(section) {
     try {
       if (!loaded) {
         loaded = true;
-        sources.forEach((source, i) => { source.src = urls[i]; });
+        video.src = url;
         video.load();
       }
       result = video.play();
@@ -111,8 +110,7 @@ function initHero(section) {
   };
 
   ['play', 'pause', 'ended'].forEach((type) => video.addEventListener(type, sync));
-  video.addEventListener('error', fail);
-  sources[sources.length - 1].addEventListener('error', fail); // fires once every source has failed
+  video.addEventListener('error', () => { if (loaded) fail(); });
   if (button) button.addEventListener('click', () => {
     if (failed) return;
     if (playing()) intent = 'pause';
@@ -126,44 +124,37 @@ function initHero(section) {
 }
 
 /* Pathway image rotation */
-const CAROUSEL_LABELS = {
-  commercial: { pause: ['Pause commercial images', 'Pausar imágenes comerciales'], play: ['Play commercial images', 'Reproducir imágenes comerciales'] },
-  residential: { pause: ['Pause residential images', 'Pausar imágenes residenciales'], play: ['Play residential images', 'Reproducir imágenes residenciales'] },
-};
-
 function initCarousel(article) {
-  const labels = CAROUSEL_LABELS[article.dataset.kind];
   const slides = $$('.pathway-slides img[data-slide]', article);
-  if (!labels || slides.length < 2) return;
   const link = $('a.pathway-link', article);
-  const toggle = $('button[data-rotation-toggle]', article);
+  const prev = $('button[data-prev-slide]', article);
   const next = $('button[data-next-slide]', article);
-  const playIcon = toggle && $('[data-play-icon]', toggle);
-  const pauseIcon = toggle && $('[data-pause-icon]', toggle);
+  if (slides.length < 2 || !prev || !next) return; // markup keeps the first photo and the link
+  const buttons = [prev, next];
   const parsed = Number(article.dataset.interval);
-  const interval = Number.isFinite(parsed) && parsed > 0 ? Math.min(Math.max(parsed, 2000), 60000) : 6500;
+  const interval = Number.isFinite(parsed) && parsed > 0 ? Math.min(Math.max(parsed, 2000), 60000) : 6000;
   const ready = new WeakSet();
   const broken = new WeakSet();
   const pending = new Map();
   let index = Math.max(0, slides.findIndex((img) => img.classList.contains('is-active')));
-  let intent = hasObserver ? 'auto' : 'pause'; // 'auto' | 'play' | 'pause'
-  let inView = !hasObserver;
-  let hovered = false;
-  let focused = false;
-  let override = false; // explicit Play outranks hover/focus until both have left
+  let inView = false; // autoplay needs a confirmed 20% view; without an observer only the arrows work
+  let pointerFocus = false; // fallback where :focus-visible is unsupported
   let timer = 0; // the single timeout: rotation delay or load watchdog
   let request = 0;
   let busy = false;
   let retired = false;
 
-  slides.forEach((img, i) => img.classList.toggle('is-active', i === index));
-
-  const running = () => intent === 'play' || (intent === 'auto' && motionAllowed());
-  const canAuto = () => !retired && running() && inView && pageVisible() && (override || (!hovered && !focused));
+  const keyboardFocus = () => {
+    if (pointerFocus) return false;
+    const el = document.activeElement;
+    if (!el || el === article || !article.contains(el)) return false;
+    try { return el.matches(':focus-visible'); } catch { return !pointerFocus; }
+  };
+  const canAuto = () => !retired && article.isConnected !== false && inView && pageVisible() && motionAllowed() && !keyboardFocus();
   const clearTimer = () => { if (timer) clearTimeout(timer); timer = 0; };
-  const candidate = () => {
+  const candidate = (dir) => {
     for (let step = 1; step < slides.length; step += 1) {
-      const i = (index + step) % slides.length;
+      const i = (((index + dir * step) % slides.length) + slides.length) % slides.length;
       if (!broken.has(slides[i])) return i;
     }
     return -1;
@@ -171,123 +162,107 @@ function initCarousel(article) {
   const prepare = (img) => {
     if (ready.has(img)) return Promise.resolve(true);
     if (broken.has(img)) return Promise.resolve(false);
-    if (!pending.has(img)) {
-      pending.set(img, new Promise((resolve) => {
-        const settle = () => resolve(img.naturalWidth > 0);
-        const wait = () => {
-          if (img.complete) { settle(); return; }
-          img.addEventListener('load', settle, { once: true });
-          img.addEventListener('error', settle, { once: true });
-        };
-        if (!img.getAttribute('src')) {
-          const url = localUrl(img.dataset.src);
-          if (!url) { resolve(false); return; }
-          img.loading = 'eager';
-          img.src = url;
-        }
-        if (typeof img.decode === 'function') img.decode().then(() => resolve(true), wait);
-        else wait();
-      }).then((ok) => {
-        pending.delete(img);
-        (ok ? ready : broken).add(img);
-        return ok;
-      }));
-    }
-    return pending.get(img);
+    if (pending.has(img)) return pending.get(img);
+    const job = new Promise((resolve) => {
+      const settle = () => resolve(img.naturalWidth > 0);
+      const wait = () => {
+        if (img.complete) { settle(); return; }
+        img.addEventListener('load', settle, { once: true });
+        img.addEventListener('error', settle, { once: true });
+      };
+      img.loading = 'eager';
+      if (!img.getAttribute('src')) img.src = localUrl(img.dataset.src);
+      if (typeof img.decode === 'function') img.decode().then(() => resolve(true), wait);
+      else wait();
+    }).catch(() => false).then((ok) => {
+      if (pending.get(img) === job) pending.delete(img); // a watchdog may already have replaced it
+      if (ok) { broken.delete(img); ready.add(img); } else { ready.delete(img); broken.add(img); }
+      if (ok && retired) revive(); // a late success restores the arrows
+      return ok;
+    });
+    pending.set(img, job);
+    return job;
   };
   const show = (i) => {
     slides[index].classList.remove('is-active');
     slides[i].classList.add('is-active');
     index = i;
   };
-  const syncToggle = () => {
-    if (!toggle) return;
-    const on = running();
-    const text = t(...(on ? labels.pause : labels.play));
-    toggle.setAttribute('aria-label', text);
-    toggle.title = text;
-    if (playIcon) playIcon.hidden = on;
-    if (pauseIcon) pauseIcon.hidden = !on;
-  };
+  const setControls = (on) => buttons.forEach((button) => { button.hidden = !on; });
   const retire = () => {
-    // No other slide can load: keep the current photo and remove controls that would do nothing.
-    const hadFocus = [toggle, next].includes(document.activeElement);
+    // No other slide can load: keep the current photo and remove arrows that would do nothing.
+    const hadFocus = buttons.includes(document.activeElement);
     retired = true;
     busy = false;
     request += 1;
     clearTimer();
-    [toggle, next].forEach((button) => { if (button) button.hidden = true; });
+    setControls(false);
     if (hadFocus && link) link.focus({ preventScroll: true });
   };
-  const schedule = () => {
+  const revive = () => { retired = false; setControls(true); schedule(); };
+  const schedule = () => { // starts a fresh interval
     if (busy) return;
     clearTimer();
-    if (!canAuto()) return;
-    const upcoming = candidate();
+    const upcoming = candidate(1);
     if (upcoming < 0) { retire(); return; }
+    if (!canAuto()) return;
     prepare(slides[upcoming]); // warm the next image during the interval
-    timer = setTimeout(() => { timer = 0; advance(false); }, interval);
+    timer = setTimeout(() => { timer = 0; advance(1, false); }, interval);
   };
-  const advance = (byUser) => {
+  const sync = () => { // re-checks conditions without restarting a running interval
+    if (busy) return;
+    if (!canAuto()) clearTimer();
+    else if (!timer) schedule();
+  };
+  const advance = (dir, byUser) => {
     if (retired) return;
-    const target = candidate();
+    const target = candidate(dir);
     if (target < 0) { retire(); return; }
-    const id = ++request; // supersedes any pending transition
+    const id = ++request; // supersedes any pending transition, including the opposite direction
+    const img = slides[target];
     clearTimer();
     busy = true;
-    timer = setTimeout(() => {
+    timer = setTimeout(() => { // stalled load or decode: give up on this slide, keep the current one
       timer = 0;
       request += 1;
       busy = false;
-      broken.add(slides[target]);
-      pending.delete(slides[target]);
+      pending.delete(img);
+      broken.add(img);
       schedule();
     }, LOAD_TIMEOUT);
-    prepare(slides[target]).then((ok) => {
+    prepare(img).then((ok) => {
       if (id !== request) return;
       clearTimer();
       busy = false;
       const allowed = byUser || canAuto();
-      if (!ok && allowed) { advance(byUser); return; } // bounded: each failure is marked broken
+      if (!ok && allowed) { advance(dir, byUser); return; } // bounded: each failure is marked broken
       if (ok && allowed) show(target);
       schedule();
     });
   };
 
-  if (toggle) toggle.addEventListener('click', () => {
-    intent = running() ? 'pause' : 'play';
-    override = intent === 'play';
-    syncToggle();
-    schedule();
+  slides.forEach((img, i) => {
+    img.classList.toggle('is-active', i === index);
+    if (i !== index && !img.getAttribute('src') && !localUrl(img.dataset.src)) broken.add(img);
+    img.addEventListener('error', () => { ready.delete(img); broken.add(img); });
+    img.addEventListener('load', () => { ready.delete(img); if (broken.delete(img) && retired) revive(); });
   });
-  if (next) next.addEventListener('click', () => advance(true));
-  article.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'touch') return;
-    hovered = true;
-    schedule();
-  });
-  article.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'touch') return;
-    hovered = false;
-    if (!focused) override = false;
-    schedule();
-  });
-  article.addEventListener('focusin', () => {
-    if (!focused) override = false; // a new entry from elsewhere pauses again
-    focused = true;
-    schedule();
-  });
+  if (candidate(1) < 0) return; // no usable alternative: static photo, arrows stay hidden
+
+  prev.addEventListener('click', () => advance(-1, true));
+  next.addEventListener('click', () => advance(1, true));
+  article.addEventListener('pointerdown', () => { pointerFocus = true; sync(); });
+  article.addEventListener('keydown', () => { pointerFocus = false; sync(); });
+  article.addEventListener('keyup', sync); // a key press can turn pointer focus into :focus-visible
+  article.addEventListener('focusin', sync);
   article.addEventListener('focusout', (event) => {
-    if (article.contains(event.relatedTarget)) return;
-    if (!event.relatedTarget && article.contains(document.activeElement)) return; // window blur, focus stays here
-    focused = false;
-    if (!hovered) override = false;
-    schedule();
+    if (!article.contains(event.relatedTarget) && !article.contains(document.activeElement)) pointerFocus = false;
+    queueMicrotask(sync); // allow the destination to receive focus before checking it
   });
-  observe(article, (intersecting, visible) => { inView = visible; schedule(); });
-  onEnvironment(() => { syncToggle(); schedule(); }, () => { if (!motionAllowed() && intent === 'play') intent = 'auto'; });
-  syncToggle();
-  [toggle, next].forEach((button) => { if (button) { button.type = 'button'; button.hidden = false; } });
+  observe(article, (intersecting, visible) => { inView = visible; sync(); });
+  onEnvironment(sync);
+  buttons.forEach((button) => { button.type = 'button'; button.hidden = false; });
+  sync();
 }
 
 export function initHomeMedia() {

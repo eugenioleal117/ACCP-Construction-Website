@@ -254,9 +254,14 @@
         "purpose": "Entrada de títulos con Web Animations API."
       },
       {
+        "name": "home-heading-offset",
+        "value": "100px",
+        "purpose": "Entrada de las dos líneas interiores de portada; cada data-line se revela dentro de un envoltorio line-mask con overflow: hidden."
+      },
+      {
         "name": "heading-offset",
         "value": "28px",
-        "purpose": "Desplazamiento vertical inicial del título."
+        "purpose": "Desplazamiento vertical inicial de encabezados fuera de las máscaras de portada."
       },
       {
         "name": "block-offset",

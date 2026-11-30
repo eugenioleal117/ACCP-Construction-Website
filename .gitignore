@@ -6,3 +6,5 @@ dist/
 !.env.example
 qa/
 .DS_Store
+
+.impeccable/review/

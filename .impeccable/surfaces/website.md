@@ -12,7 +12,7 @@ STORY: A visitor recognizes their type of project, understands the scope, and tr
 
 FIRST VIEWPORT: A restrained company header; large two-line Build with Precision at left and an actual first-step inquiry at right. Directly below, unequal 60/40 photographic entrances name Commercial Construction and Residential Construction. The primary inquiry action remains reachable on mobile. The signature motion is a short, architectural line reveal with restrained photographic movement.
 
-FORM: Code-led working proposal requested for partner review. seed: none (pinned): “acorde a las especificaciones que hemos hablado” and the approved brand manual establish the world; this is its navigable demonstration, not a new identity competition.
+FORM: A code-led working proposal authorized for partner review. seed: none (proposal, not rolled). The supplied brand manual fixes the identity, and the user requested “acorde a las especificaciones que hemos hablado.” The composition is authored for this demonstration; no first-viewport composition or comp has yet been approved by the partners. This record does not claim a concept-roll decision or a pinned composition.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 

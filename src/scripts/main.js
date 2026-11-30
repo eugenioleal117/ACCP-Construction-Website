@@ -466,7 +466,7 @@ function initMotion() {
       if (prefersReducedMotion()) return;
       if (el.hasAttribute('data-heading-reveal')) {
         const lines = $$('[data-line]', el);
-        (lines.length ? lines : [el]).forEach((line, i) => enter(line, 28, i * 90));
+        (lines.length ? lines : [el]).forEach((line, i) => enter(line, line.closest('.line-mask') ? 100 : 28, i * 90));
       } else if (!firstReport) {
         enter(el, 24, 0); // blocks already on screen at load are left untouched
       }

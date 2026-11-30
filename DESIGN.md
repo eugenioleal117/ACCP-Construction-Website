@@ -246,7 +246,7 @@ El grupo de contacto flota a la derecha y se ensancha en móvil. Se oculta mient
 
 ### Motion
 
-Web Animations API e IntersectionObserver ejecutan las entradas de título: (720ms), desplazamiento de (28px), escalonamiento de (90ms) por línea. Los bloques que entran después de cargar utilizan (24px); los ya visibles no reciben ese efecto. Las imágenes responden al hover con escala (1.04).
+Web Animations API e IntersectionObserver ejecutan las entradas de título con duración de (720ms) y escalonamiento de (90ms) por línea. En la portada, cada una de las dos líneas interiores (`data-line`) tiene un envoltorio (`line-mask`) con `overflow: hidden`; la línea se desplaza desde (100px) dentro de esa máscara. Los demás encabezados utilizan (28px). Los bloques que entran después de cargar utilizan (24px); los ya visibles no reciben ese efecto. Las imágenes responden al hover con escala (1.04).
 
 Con movimiento reducido se omiten las entradas JavaScript, se neutraliza el movimiento de imagen y se reducen las transiciones CSS. El contenido permanece visible sin estas APIs. `extensions.motion` conserva curvas y duraciones; esta documentación no atribuye una biblioteca React al código actual.
 

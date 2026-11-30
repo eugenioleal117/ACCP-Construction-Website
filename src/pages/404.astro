@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { pageUrl } from '../lib/site.js';
+---
+<Base title="Page not found | ACCP Construction" lang="en" page="404" alternate={pageUrl('home','es')}>
+  <section class="wrap not-found"><span class="error-number" aria-hidden="true">404</span><h1>This space isn’t built yet.</h1><p>The page you’re looking for isn’t here. Let’s find the right place to start.</p><p lang="es">Esta página no está disponible. Puede volver al inicio o explorar la versión en español.</p><div><a class="button" href={pageUrl('home','en')}>Return home<Icon name="arrow"/></a><a class="text-link" href={pageUrl('home','es')} lang="es">Ver en español<Icon name="diagonal" size={20}/></a></div></section>
+</Base>

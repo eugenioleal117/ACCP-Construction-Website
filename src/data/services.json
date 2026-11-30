@@ -1,0 +1,818 @@
+[
+  {
+    "id": "new-commercial-buildings",
+    "group": "commercial",
+    "kind": "service",
+    "slug": {
+      "en": "new-commercial-buildings",
+      "es": "edificios-comerciales-nuevos"
+    },
+    "name": {
+      "en": "New commercial buildings",
+      "es": "Edificios comerciales nuevos"
+    },
+    "summary": {
+      "en": "Build a new commercial property around the needs of your business, with ACCP coordinating construction from site preparation through the building and interior work.",
+      "es": "Construya un inmueble para su negocio con ACCP como responsable de coordinar la obra, desde la preparación del terreno hasta el edificio y sus interiores."
+    },
+    "body": {
+      "en": "Your building needs to support the way your business operates. We review the available plans with you and work with your architect, engineers, and specialized trades to define the construction scope. The work can include site preparation, foundations, the structure, building systems, and finishes. We discuss decisions as the project develops and coordinate the construction sequence through inspections and handover, based on the approved plans and agreed scope.",
+      "es": "Su edificio debe responder a la forma en que funciona su negocio. Revisamos los planos disponibles con usted y coordinamos el alcance de construcción con arquitectos, ingenieros y oficios especializados. La obra puede abarcar la preparación del terreno, cimentaciones, estructura, instalaciones y acabados. Durante el proyecto conversamos sobre las decisiones pendientes y organizamos la secuencia de trabajo, las inspecciones y la entrega según los planos aprobados y el alcance acordado."
+    },
+    "includes": {
+      "en": [
+        "Site preparation and foundations",
+        "Structure and building systems",
+        "Interior work and finishes"
+      ],
+      "es": [
+        "Preparación del terreno y cimentaciones",
+        "Estructura e instalaciones",
+        "Interiores y acabados"
+      ]
+    },
+    "image": "commercial-building.webp"
+  },
+  {
+    "id": "commercial-renovations",
+    "group": "commercial",
+    "kind": "service",
+    "slug": {
+      "en": "commercial-renovations",
+      "es": "reformas-comerciales"
+    },
+    "name": {
+      "en": "Commercial renovations",
+      "es": "Reformas comerciales"
+    },
+    "summary": {
+      "en": "Update or expand an existing business property with a construction scope that considers its current condition, intended use, and the work your plans require.",
+      "es": "Renueve o amplíe su inmueble comercial con un alcance que tome en cuenta sus condiciones actuales, el uso previsto y los trabajos necesarios según sus planos."
+    },
+    "body": {
+      "en": "An existing property can need a different layout, updated systems, or more usable space. ACCP reviews the proposed changes and coordinates the construction with the professionals involved. We discuss access to the property and how the work may affect business operations before organizing the sequence. Where plans call for structural changes or additions, we include those requirements in the scope and explain proposed changes so you can review them before approval.",
+      "es": "Un inmueble existente puede necesitar otra distribución, instalaciones actualizadas o más superficie útil. ACCP revisa los cambios propuestos y coordina su ejecución con los profesionales del proyecto. Antes de organizar la obra, conversamos sobre los accesos y cómo los trabajos pueden afectar la operación del negocio. Si los planos contemplan modificaciones estructurales o ampliaciones, incorporamos sus requisitos al alcance y explicamos los cambios propuestos para que pueda revisarlos antes de autorizarlos."
+    },
+    "includes": {
+      "en": [
+        "Layout and interior alterations",
+        "Building system coordination",
+        "Additions and exterior updates"
+      ],
+      "es": [
+        "Cambios de distribución e interiores",
+        "Coordinación de instalaciones",
+        "Ampliaciones y mejoras exteriores"
+      ]
+    },
+    "image": "commercial-interior.webp"
+  },
+  {
+    "id": "tenant-improvements",
+    "group": "commercial",
+    "kind": "service",
+    "slug": {
+      "en": "tenant-improvements",
+      "es": "adecuaciones-comerciales"
+    },
+    "name": {
+      "en": "Tenant improvements",
+      "es": "Adecuaciones comerciales"
+    },
+    "summary": {
+      "en": "Prepare a leased or owned commercial space for a new occupant or business use, with interior construction coordinated around the requirements of the project.",
+      "es": "Adapte un local propio o arrendado para un nuevo ocupante o actividad, con una obra interior coordinada según los planos y las necesidades del proyecto."
+    },
+    "body": {
+      "en": "Tell us how you plan to use the space and which decisions are already in place. We review the available drawings and discuss the building owner's requirements with the project team. Construction may include partitions, ceilings, and finishes, together with the electrical, plumbing, and air conditioning work shown in the plans. ACCP coordinates the trades and discusses access, approvals, and any effect on neighboring or ongoing operations before the work begins.",
+      "es": "Cuéntenos cómo utilizará el local y qué decisiones ya ha tomado. Revisamos los planos disponibles y conversamos con el equipo del proyecto sobre los requisitos del propietario del edificio. La obra puede incluir divisiones, plafones y acabados, junto con los trabajos eléctricos, de plomería y climatización contemplados en los planos. ACCP coordina los oficios y revisa los accesos, las aprobaciones y el posible efecto en las actividades existentes o vecinas antes de comenzar."
+    },
+    "includes": {
+      "en": [
+        "Partitions and ceiling work",
+        "Electrical, plumbing, and HVAC coordination",
+        "Interior finishes for the intended use"
+      ],
+      "es": [
+        "Divisiones y plafones",
+        "Coordinación eléctrica, de plomería y climatización",
+        "Acabados para el uso previsto"
+      ]
+    },
+    "image": "commercial-interior.webp"
+  },
+  {
+    "id": "office-construction",
+    "group": "commercial",
+    "kind": "sector",
+    "slug": {
+      "en": "office-construction",
+      "es": "construccion-oficinas"
+    },
+    "name": {
+      "en": "Office construction",
+      "es": "Construcción de oficinas"
+    },
+    "summary": {
+      "en": "Create a new workplace or improve the office you have, with construction for work areas, meeting rooms, reception, and the spaces that support your team.",
+      "es": "Construya nuevas oficinas o adapte las actuales, con espacios de trabajo, salas de reuniones y áreas de recepción definidos según la operación de su empresa."
+    },
+    "body": {
+      "en": "A new office building, an addition, and a tenant improvement each start with different conditions. We work with your project professionals to understand the plans and coordinate the construction they require. Reception areas and meeting rooms need to work with everyday circulation and support spaces. ACCP organizes the relevant trades, including building system work, and reviews the scope with you so that layout and finish decisions can move forward with a shared understanding.",
+      "es": "Un edificio nuevo, una ampliación y una adecuación interior parten de condiciones distintas. Trabajamos con los profesionales del proyecto para comprender los planos y coordinar la construcción necesaria. Las áreas de recepción y las salas de reuniones deben funcionar junto con la circulación diaria y los espacios de apoyo. ACCP organiza los oficios, incluidos los trabajos de instalaciones, y revisa el alcance con usted para avanzar con claridad en las decisiones de distribución y acabados."
+    },
+    "includes": {
+      "en": [
+        "New office buildings and additions",
+        "Workspaces and meeting rooms",
+        "Office build-outs and renovations"
+      ],
+      "es": [
+        "Edificios de oficinas y ampliaciones",
+        "Áreas de trabajo y salas de reuniones",
+        "Adecuaciones y reformas de oficinas"
+      ]
+    },
+    "image": "commercial-office.webp"
+  },
+  {
+    "id": "warehouse-construction",
+    "group": "commercial",
+    "kind": "sector",
+    "slug": {
+      "en": "warehouse-construction",
+      "es": "construccion-almacenes"
+    },
+    "name": {
+      "en": "Warehouse construction",
+      "es": "Construcción de almacenes"
+    },
+    "summary": {
+      "en": "Build or adapt a warehouse around its intended operation, with the structure, access, storage areas, and any office space considered in the construction scope.",
+      "es": "Construya o adapte un almacén según su operación, con la estructura, los accesos y las áreas de almacenamiento y oficinas contemplados en el alcance de obra."
+    },
+    "body": {
+      "en": "The way you receive, store, and move goods helps define the building you need. ACCP works with your project professionals on the construction requirements for a new facility, an expansion, or changes to an existing warehouse. We review the foundations and structure shown in the plans, along with access and interior work. Office or support areas can form part of the same scope, with the required trades coordinated through the construction sequence.",
+      "es": "La forma de recibir, almacenar y mover mercancía ayuda a definir el inmueble que necesita. ACCP trabaja con los profesionales de su proyecto para coordinar la construcción de un almacén nuevo, una ampliación o los cambios a una instalación existente. Revisamos las cimentaciones y la estructura previstas en los planos, así como los accesos y trabajos interiores. Las oficinas y áreas de apoyo pueden integrarse al mismo alcance, con los oficios organizados durante la obra."
+    },
+    "includes": {
+      "en": [
+        "New facilities and expansions",
+        "Foundations, structure, and exterior work",
+        "Office and support areas"
+      ],
+      "es": [
+        "Almacenes nuevos y ampliaciones",
+        "Cimentaciones, estructura y exteriores",
+        "Oficinas y áreas de apoyo"
+      ]
+    },
+    "image": "commercial-warehouse.webp"
+  },
+  {
+    "id": "restaurant-construction",
+    "group": "commercial",
+    "kind": "sector",
+    "slug": {
+      "en": "restaurant-construction",
+      "es": "construccion-restaurantes"
+    },
+    "name": {
+      "en": "Restaurant construction",
+      "es": "Construcción de restaurantes"
+    },
+    "summary": {
+      "en": "Build a new restaurant or renovate your current location, with dining areas, kitchen requirements, and building systems coordinated with your design team and specialized trades.",
+      "es": "Construya un restaurante nuevo o renueve su local, coordinando las áreas de comedor, la cocina y las instalaciones con el equipo de diseño y oficios especializados."
+    },
+    "body": {
+      "en": "Your restaurant's operation shapes the layout and the construction work behind it. We review the plans for dining areas, the kitchen, and service spaces with your project team. Equipment and building system requirements need coordination before the related work moves forward. ACCP organizes the specialized trades and discusses the approvals and access involved. For renovations, we also talk through the existing conditions and how the proposed work may affect use of the property.",
+      "es": "La operación de su restaurante define la distribución y los trabajos necesarios para construirlo. Revisamos con el equipo del proyecto los planos del comedor, la cocina y las áreas de servicio. Los requisitos del equipo y las instalaciones necesitan coordinarse antes de ejecutar los trabajos relacionados. ACCP organiza los oficios especializados y conversa sobre las aprobaciones y los accesos. En una reforma también revisamos las condiciones existentes y cómo la obra puede afectar el uso del local."
+    },
+    "includes": {
+      "en": [
+        "New restaurant buildings",
+        "Dining, kitchen, and service spaces",
+        "Renovations and interior construction"
+      ],
+      "es": [
+        "Edificios nuevos para restaurantes",
+        "Comedor, cocina y áreas de servicio",
+        "Reformas y construcción interior"
+      ]
+    },
+    "image": "commercial-restaurant.webp"
+  },
+  {
+    "id": "custom-homes",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "custom-home-building",
+      "es": "construccion-casas-personalizadas"
+    },
+    "name": {
+      "en": "Custom home building",
+      "es": "Construcción de casas personalizadas"
+    },
+    "summary": {
+      "en": "Build a home on your lot with ACCP coordinating the construction, working with your architect and project professionals from the approved plans through the finishes.",
+      "es": "Construya una casa en su terreno con ACCP coordinando la obra y trabajando con su arquitecto y los profesionales del proyecto, desde los planos hasta los acabados."
+    },
+    "body": {
+      "en": "Your plans for the property guide the home we build. We work with your architect and project professionals to prepare for construction and coordinate the required permits and trades. The agreed scope can cover site preparation and foundations through framing, building systems, and interior finishes. We discuss selections and the decisions that affect the work as the project develops, keeping the construction organized around the approved plans and your priorities for the home.",
+      "es": "Sus planes para el terreno orientan la casa que construiremos. Trabajamos con su arquitecto y los profesionales del proyecto para preparar la obra y coordinar los permisos y oficios necesarios. El alcance acordado puede abarcar la preparación del terreno y las cimentaciones hasta la estructura, las instalaciones y los acabados interiores. Durante el proyecto revisamos las selecciones y decisiones que afectan los trabajos, organizando la construcción según los planos aprobados y sus prioridades para la vivienda."
+    },
+    "includes": {
+      "en": [
+        "Construction on your lot",
+        "Coordination with your design professionals",
+        "Building systems and finishes"
+      ],
+      "es": [
+        "Construcción en su terreno",
+        "Coordinación con profesionales de diseño",
+        "Instalaciones y acabados"
+      ]
+    },
+    "image": "residential-exterior.webp"
+  },
+  {
+    "id": "whole-home-renovations",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "whole-home-renovations",
+      "es": "reformas-integrales-vivienda"
+    },
+    "name": {
+      "en": "Whole-home renovations",
+      "es": "Reformas integrales de vivienda"
+    },
+    "summary": {
+      "en": "Plan changes across your home as one construction project, connecting the layout, kitchens and bathrooms, building systems, and finishes around the way you live.",
+      "es": "Renueve su casa con un proyecto que conecte la distribución, cocinas, baños, instalaciones y acabados, tomando en cuenta la forma en que utiliza cada espacio."
+    },
+    "body": {
+      "en": "A substantial renovation brings decisions from several rooms into the same plan. ACCP coordinates the construction sequence and the trades needed for the agreed work, whether that includes a revised layout or updated systems and finishes. We review the existing conditions with the project professionals and discuss material selections with you. When a proposed change affects the scope, we explain it before you approve it, so the next stage follows the decisions you have made.",
+      "es": "Una reforma integral reúne las decisiones de varias habitaciones en un mismo proyecto. ACCP coordina la secuencia de obra y los oficios necesarios para los trabajos acordados, desde cambios de distribución hasta instalaciones y acabados. Revisamos las condiciones existentes con los profesionales del proyecto y conversamos con usted sobre la selección de materiales. Cuando un cambio propuesto modifica el alcance, lo explicamos antes de su autorización para que la siguiente etapa responda a las decisiones tomadas."
+    },
+    "includes": {
+      "en": [
+        "Layout and room changes",
+        "Kitchen and bathroom coordination",
+        "System updates and finishes"
+      ],
+      "es": [
+        "Cambios de distribución y espacios",
+        "Coordinación de cocinas y baños",
+        "Actualización de instalaciones y acabados"
+      ]
+    },
+    "image": "living.webp"
+  },
+  {
+    "id": "kitchen-remodeling",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "kitchen-remodeling",
+      "es": "remodelacion-cocinas"
+    },
+    "name": {
+      "en": "Kitchen remodeling",
+      "es": "Remodelación de cocinas"
+    },
+    "summary": {
+      "en": "Update your kitchen's layout and finishes with cabinetry, countertops, and lighting coordinated as a defined room project or part of a larger home renovation.",
+      "es": "Renueve la distribución y los acabados de su cocina, coordinando gabinetes, cubiertas e iluminación como proyecto independiente o parte de una reforma de vivienda más amplia."
+    },
+    "body": {
+      "en": "Start with what you would like to change about using your kitchen. We review the available plans and discuss the layout, cabinetry, and finish selections that shape the construction scope. Plumbing and electrical changes need coordination with the appropriate trades and project requirements. ACCP organizes the work and reviews decisions with you as selections develop. The kitchen can be a separately defined project or one part of a whole-home renovation.",
+      "es": "Comience por lo que le gustaría cambiar al utilizar su cocina. Revisamos los planos disponibles y conversamos sobre la distribución, los gabinetes y las selecciones de acabados que definen el alcance. Los cambios eléctricos y de plomería se coordinan con los oficios correspondientes y los requisitos del proyecto. ACCP organiza los trabajos y revisa las decisiones con usted conforme avanza la selección de materiales. La cocina puede ser un proyecto independiente o parte de una reforma integral."
+    },
+    "includes": {
+      "en": [
+        "Cabinetry and countertops",
+        "Layout and lighting updates",
+        "Trade and finish coordination"
+      ],
+      "es": [
+        "Gabinetes y cubiertas",
+        "Cambios de distribución e iluminación",
+        "Coordinación de oficios y acabados"
+      ]
+    },
+    "image": "kitchen.webp"
+  },
+  {
+    "id": "bathroom-remodeling",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "bathroom-remodeling",
+      "es": "remodelacion-banos"
+    },
+    "name": {
+      "en": "Bathroom remodeling",
+      "es": "Remodelación de baños"
+    },
+    "summary": {
+      "en": "Change the way your bathroom works and feels, with tilework, vanities, lighting, and layout improvements coordinated around your selections and the condition of the room.",
+      "es": "Renueve su baño con cambios de distribución, recubrimientos, muebles e iluminación, coordinados según sus selecciones, las condiciones del espacio y los requisitos de la obra."
+    },
+    "body": {
+      "en": "A bathroom remodel may update the finishes or change how the room is arranged. We discuss your priorities and review the plans and existing conditions before defining the construction work. Tilework and vanities need coordination with plumbing, lighting, and the other work required by the project. ACCP organizes those trades and the finish sequence, discussing material choices and any proposed scope changes with you before the related work moves ahead.",
+      "es": "La remodelación de un baño puede renovar los acabados o cambiar la distribución del espacio. Conversamos sobre sus prioridades y revisamos los planos y las condiciones existentes antes de definir la obra. Los recubrimientos y muebles deben coordinarse con la plomería, la iluminación y los demás trabajos del proyecto. ACCP organiza los oficios y la secuencia de acabados, revisando con usted los materiales y cualquier cambio propuesto al alcance antes de avanzar con los trabajos relacionados."
+    },
+    "includes": {
+      "en": [
+        "Tilework and bathroom finishes",
+        "Vanities and lighting",
+        "Layout and plumbing coordination"
+      ],
+      "es": [
+        "Recubrimientos y acabados",
+        "Muebles e iluminación",
+        "Coordinación de distribución y plomería"
+      ]
+    },
+    "image": "bathroom.webp"
+  },
+  {
+    "id": "additions",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "home-additions",
+      "es": "ampliaciones-vivienda"
+    },
+    "name": {
+      "en": "Home additions",
+      "es": "Ampliaciones de vivienda"
+    },
+    "summary": {
+      "en": "Add living space to your property with construction that considers the existing home, structural connections, and the building systems involved in the proposed extension.",
+      "es": "Amplíe su vivienda con una construcción que considere la casa existente, sus conexiones estructurales y las instalaciones involucradas en la extensión propuesta para su propiedad."
+    },
+    "body": {
+      "en": "More space starts with understanding how the addition will connect to the home you have. ACCP reviews the plans and existing conditions with the project professionals, including the structure and any building systems affected. We coordinate the required construction and finishes within the agreed scope. Access to the work area and the effect on your use of the home are part of the discussion before we organize the sequence of trades.",
+      "es": "Para ampliar su casa, primero hay que entender cómo se conectará el nuevo espacio con la vivienda existente. ACCP revisa los planos y las condiciones del inmueble con los profesionales del proyecto, incluida la estructura y las instalaciones afectadas. Coordinamos la construcción y los acabados dentro del alcance acordado. Antes de organizar los oficios, conversamos sobre los accesos al área de trabajo y el efecto de la obra en el uso de su casa."
+    },
+    "includes": {
+      "en": [
+        "Room additions and extensions",
+        "Connections to the existing home",
+        "Interior and exterior finishes"
+      ],
+      "es": [
+        "Habitaciones nuevas y extensiones",
+        "Conexiones con la vivienda existente",
+        "Acabados interiores y exteriores"
+      ]
+    },
+    "image": "renovation.webp"
+  },
+  {
+    "id": "garages",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "garage-construction",
+      "es": "construccion-garajes"
+    },
+    "name": {
+      "en": "Garage construction",
+      "es": "Construcción de garajes"
+    },
+    "summary": {
+      "en": "Build an attached or detached garage for vehicles, storage, or the use shown in your plans, with construction coordinated around the property and existing home.",
+      "es": "Construya un garaje adosado o independiente para vehículos, almacenamiento o el uso previsto en sus planos, tomando en cuenta el terreno y la vivienda existente."
+    },
+    "body": {
+      "en": "The garage you need depends on the space available and how you plan to use it. We review your plans with the project professionals and discuss the connection to the home when the structure is attached. ACCP coordinates foundations, the structure, and the other construction work included in the scope. Doors, building systems, and finishes follow the project requirements, with selections reviewed as the work is prepared and organized.",
+      "es": "El garaje que necesita depende del espacio disponible y del uso que desea darle. Revisamos los planos con los profesionales del proyecto y, si la estructura es adosada, conversamos sobre su conexión con la vivienda. ACCP coordina las cimentaciones, la estructura y los demás trabajos incluidos en el alcance. Las puertas, instalaciones y acabados responden a los requisitos del proyecto, con las selecciones revisadas conforme se prepara y organiza la obra."
+    },
+    "includes": {
+      "en": [
+        "Attached and detached garages",
+        "Foundation and structural work",
+        "Doors, systems, and finishes"
+      ],
+      "es": [
+        "Garajes adosados e independientes",
+        "Cimentación y estructura",
+        "Puertas, instalaciones y acabados"
+      ]
+    },
+    "image": "residential-exterior.webp"
+  },
+  {
+    "id": "outdoor-living",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "outdoor-living-lanais",
+      "es": "espacios-exteriores-lanais"
+    },
+    "name": {
+      "en": "Outdoor living and lanais",
+      "es": "Espacios exteriores y lanais"
+    },
+    "summary": {
+      "en": "Make more use of the space outside your home with patios, lanais, and screened areas planned around your property and the way you spend time outdoors.",
+      "es": "Aproveche los exteriores de su casa con patios, lanais y áreas con cerramiento de malla, definidos según su terreno y la forma en que disfruta estos espacios."
+    },
+    "body": {
+      "en": "An outdoor area should fit how you use the rest of your home. We discuss the space you want, review the property conditions, and coordinate the construction with the appropriate project professionals. The agreed work may include a patio, a covered lanai, or a screened area. ACCP reviews the proposed materials and connections to the existing property, then organizes the construction and finishes shown in the plans with the trades involved.",
+      "es": "Un espacio exterior debe funcionar con el resto de su casa. Conversamos sobre el área que desea crear, revisamos las condiciones del terreno y coordinamos la construcción con los profesionales correspondientes. Los trabajos acordados pueden incluir un patio, un lanai cubierto o un área con cerramiento de malla. ACCP revisa los materiales propuestos y las conexiones con el inmueble existente, y organiza con los oficios la construcción y los acabados previstos en los planos."
+    },
+    "includes": {
+      "en": [
+        "Patios and outdoor areas",
+        "Covered lanais",
+        "Screened spaces"
+      ],
+      "es": [
+        "Patios y áreas exteriores",
+        "Lanais cubiertos",
+        "Espacios con cerramiento de malla"
+      ]
+    },
+    "image": "deck.webp"
+  },
+  {
+    "id": "decks-docks",
+    "group": "residential",
+    "kind": "service",
+    "slug": {
+      "en": "decks-docks",
+      "es": "terrazas-muelles"
+    },
+    "name": {
+      "en": "Decks and docks",
+      "es": "Terrazas y muelles"
+    },
+    "summary": {
+      "en": "Create usable outdoor space or waterfront access with deck and dock construction defined around the property conditions, selected materials, and the requirements of your project.",
+      "es": "Cree espacios exteriores o acceso al agua con terrazas y muelles cuyo alcance considere las condiciones del inmueble, los materiales y los requisitos de su proyecto."
+    },
+    "body": {
+      "en": "We begin by discussing the property and what you want the deck or dock to do. The construction scope depends on the site conditions and the plans developed with the appropriate project professionals. ACCP coordinates the agreed work and reviews the material choices with you. For waterfront projects, the team needs to establish the applicable approvals and construction requirements before the scope is finalized. Existing structures and access also inform how the work is organized.",
+      "es": "Comenzamos por conocer el inmueble y el uso que desea dar a la terraza o al muelle. El alcance depende de las condiciones del lugar y de los planos desarrollados con los profesionales correspondientes. ACCP coordina los trabajos acordados y revisa con usted los materiales. En proyectos frente al agua, el equipo debe definir las aprobaciones y los requisitos de construcción aplicables antes de cerrar el alcance. Las estructuras existentes y los accesos también orientan la organización de la obra."
+    },
+    "includes": {
+      "en": [
+        "Deck construction",
+        "Dock construction within the agreed scope",
+        "Material and project coordination"
+      ],
+      "es": [
+        "Construcción de terrazas",
+        "Construcción de muelles según el alcance acordado",
+        "Coordinación de materiales y proyecto"
+      ]
+    },
+    "image": "deck.webp"
+  },
+  {
+    "id": "flooring",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "flooring-installation",
+      "es": "instalacion-pisos"
+    },
+    "name": {
+      "en": "Flooring installation",
+      "es": "Instalación de pisos"
+    },
+    "summary": {
+      "en": "Install or replace flooring for a home or business, with the material, existing surface, and transitions considered as part of a defined construction scope.",
+      "es": "Instale o sustituya los pisos de su vivienda o negocio, considerando el material elegido, la superficie existente y las transiciones dentro de un alcance de obra definido."
+    },
+    "body": {
+      "en": "The right flooring decision depends on how the space is used and the condition of what is underneath. ACCP reviews the selected materials and the preparation included in the project before coordinating installation. We discuss transitions to adjacent rooms and any related finish work. Flooring can form part of a larger renovation or a separately defined project, with the sequence organized around the other trades and the intended use of the property.",
+      "es": "La elección del piso depende del uso del espacio y de las condiciones de la superficie que lo recibe. ACCP revisa los materiales seleccionados y la preparación incluida en el proyecto antes de coordinar la instalación. Conversamos sobre las transiciones hacia otras habitaciones y los acabados relacionados. Los pisos pueden formar parte de una reforma mayor o de un proyecto independiente, con una secuencia organizada según los demás oficios y el uso previsto del inmueble."
+    },
+    "includes": {
+      "en": [
+        "New and replacement flooring",
+        "Surface preparation within the scope",
+        "Transitions and related finish work"
+      ],
+      "es": [
+        "Pisos nuevos y sustituciones",
+        "Preparación de superficie según el alcance",
+        "Transiciones y acabados relacionados"
+      ]
+    },
+    "image": "living.webp"
+  },
+  {
+    "id": "drywall",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "drywall-installation-finishing",
+      "es": "instalacion-acabados-drywall"
+    },
+    "name": {
+      "en": "Drywall installation and finishing",
+      "es": "Instalación y acabados de drywall"
+    },
+    "summary": {
+      "en": "Install and finish drywall for new spaces or renovations, coordinating panel work, joints, and surface preparation with the construction and finish work around it.",
+      "es": "Instale y termine paneles de drywall en obra nueva o reformas, coordinando las juntas y la preparación de superficies con los trabajos de construcción y acabados."
+    },
+    "body": {
+      "en": "Drywall helps define the rooms and surfaces shown in your plans. ACCP coordinates panel installation and finishing for the agreed walls or ceilings, including joint treatment and preparation for the next finish. We organize the work around framing and the building systems that need attention before surfaces are closed. The scope can be part of new construction, a renovation, or a separately defined update to a residential or commercial property.",
+      "es": "Los paneles de drywall forman los espacios y superficies previstos en sus planos. ACCP coordina su instalación y terminación en los muros o plafones acordados, incluido el tratamiento de juntas y la preparación para el siguiente acabado. Organizamos los trabajos junto con la estructura y las instalaciones que deben revisarse antes de cerrar las superficies. El alcance puede integrarse a una obra nueva, una reforma o una mejora definida para una vivienda o inmueble comercial."
+    },
+    "includes": {
+      "en": [
+        "Wall and ceiling panels",
+        "Joint treatment and finishing",
+        "Preparation for paint and finishes"
+      ],
+      "es": [
+        "Paneles para muros y plafones",
+        "Tratamiento de juntas y terminación",
+        "Preparación para pintura y acabados"
+      ]
+    },
+    "image": "construction.webp"
+  },
+  {
+    "id": "carpentry",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "custom-carpentry-trim",
+      "es": "carpinteria-acabados"
+    },
+    "name": {
+      "en": "Custom carpentry and trim",
+      "es": "Carpintería y acabados"
+    },
+    "summary": {
+      "en": "Add built-in features, shelving, and trim to a home or commercial space, with the dimensions, materials, and finish details reviewed as part of the project.",
+      "es": "Incorpore muebles integrados, estanterías y molduras a su vivienda o negocio, revisando las medidas, los materiales y los detalles de acabado dentro del proyecto acordado."
+    },
+    "body": {
+      "en": "A built-in or a trim detail needs to fit the room around it. We discuss what you want it to do and review the dimensions and finish selections before defining the work. ACCP coordinates the carpentry with the construction sequence, including any adjacent surfaces or systems involved. The scope may include shelving, moldings, or other built-in features for a larger renovation or a separately defined project in your property.",
+      "es": "Un mueble integrado o una moldura debe ajustarse al espacio que lo rodea. Conversamos sobre su función y revisamos las medidas y los acabados antes de definir los trabajos. ACCP coordina la carpintería con la secuencia de construcción, incluidas las superficies e instalaciones contiguas que intervengan. El alcance puede incluir estanterías, molduras u otros elementos integrados como parte de una reforma mayor o de un proyecto independiente para su vivienda o negocio."
+    },
+    "includes": {
+      "en": [
+        "Built-in features and shelving",
+        "Moldings and trim",
+        "Material and finish coordination"
+      ],
+      "es": [
+        "Muebles integrados y estanterías",
+        "Molduras y remates",
+        "Coordinación de materiales y acabados"
+      ]
+    },
+    "image": "kitchen.webp"
+  },
+  {
+    "id": "interior-painting",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "interior-painting",
+      "es": "pintura-interior"
+    },
+    "name": {
+      "en": "Interior painting",
+      "es": "Pintura interior"
+    },
+    "summary": {
+      "en": "Refresh interior walls, ceilings, and trim with painting work that considers surface preparation, your selected colors, and the other work taking place in the property.",
+      "es": "Renueve muros, plafones y molduras interiores con trabajos de pintura que consideren la preparación de superficies, los colores elegidos y las demás actividades dentro del inmueble."
+    },
+    "body": {
+      "en": "Interior painting starts with reviewing the surfaces and the preparation needed for the agreed finish. ACCP discusses the areas to be painted and your color selections, then coordinates the work with other construction or finish tasks. Walls, ceilings, and trim can form part of a broader renovation or a separately defined project. We also discuss access to the rooms and the use of the property so the painting sequence reflects those conditions.",
+      "es": "La pintura interior comienza con la revisión de las superficies y la preparación necesaria para el acabado acordado. ACCP conversa sobre las áreas a pintar y los colores seleccionados, y coordina los trabajos con las demás tareas de construcción o terminación. Los muros, plafones y molduras pueden formar parte de una reforma mayor o de un proyecto independiente. También revisamos los accesos y el uso de las habitaciones para organizar la secuencia según esas condiciones."
+    },
+    "includes": {
+      "en": [
+        "Surface preparation",
+        "Walls, ceilings, and trim",
+        "Color and finish selections"
+      ],
+      "es": [
+        "Preparación de superficies",
+        "Muros, plafones y molduras",
+        "Selección de colores y acabados"
+      ]
+    },
+    "image": "living.webp"
+  },
+  {
+    "id": "exterior-painting",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "exterior-painting",
+      "es": "pintura-exterior"
+    },
+    "name": {
+      "en": "Exterior painting",
+      "es": "Pintura exterior"
+    },
+    "summary": {
+      "en": "Update exterior finishes with preparation and painting coordinated around the building's surfaces, selected coatings, access, and any related work included in your project scope.",
+      "es": "Renueve los acabados exteriores con preparación y pintura coordinadas según las superficies, los recubrimientos elegidos, los accesos y los trabajos relacionados incluidos en su proyecto."
+    },
+    "body": {
+      "en": "The condition of an exterior surface shapes the preparation it needs before painting. We review the areas included in the project and discuss the selected finish and any related work. ACCP coordinates preparation and application within the agreed scope, taking access and adjacent surfaces into account. Exterior painting may accompany a renovation or stand as its own defined project for a home or business, with the sequence discussed around the property's use.",
+      "es": "Las condiciones de una superficie exterior determinan la preparación que necesita antes de pintarse. Revisamos las áreas incluidas en el proyecto y conversamos sobre el acabado seleccionado y los trabajos relacionados. ACCP coordina la preparación y aplicación dentro del alcance acordado, considerando los accesos y las superficies contiguas. La pintura exterior puede acompañar una reforma o ser un proyecto independiente para una vivienda o negocio, con una secuencia definida según el uso del inmueble."
+    },
+    "includes": {
+      "en": [
+        "Exterior surface preparation",
+        "Selected exterior coatings",
+        "Coordination with related finish work"
+      ],
+      "es": [
+        "Preparación de superficies exteriores",
+        "Recubrimientos exteriores seleccionados",
+        "Coordinación con acabados relacionados"
+      ]
+    },
+    "image": "residential-exterior.webp"
+  },
+  {
+    "id": "windows-doors",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "window-door-replacement",
+      "es": "sustitucion-ventanas-puertas"
+    },
+    "name": {
+      "en": "Window and door replacement",
+      "es": "Sustitución de ventanas y puertas"
+    },
+    "summary": {
+      "en": "Replace windows and doors as a defined update or part of a renovation, with unit selections and installation coordinated around your property and project requirements.",
+      "es": "Sustituya ventanas y puertas como mejora independiente o parte de una reforma, coordinando las unidades elegidas y su instalación según el inmueble y los requisitos del proyecto."
+    },
+    "body": {
+      "en": "We review the existing openings and the replacement units you are considering with the appropriate project professionals. The scope needs to account for the installation and the finishes affected around each opening. Impact-rated options can be considered where they fit the project requirements. ACCP coordinates the agreed work with the other trades involved and discusses selections with you before installation. Replacements may be included in a larger residential or commercial renovation.",
+      "es": "Revisamos los huecos existentes y las unidades que está considerando con los profesionales correspondientes. El alcance debe contemplar la instalación y los acabados afectados alrededor de cada apertura. Pueden evaluarse opciones resistentes a impactos cuando correspondan a los requisitos del proyecto. ACCP coordina los trabajos acordados con los demás oficios y conversa con usted sobre las selecciones antes de instalarlas. Las sustituciones pueden integrarse a una reforma residencial o comercial de mayor alcance."
+    },
+    "includes": {
+      "en": [
+        "Window replacement",
+        "Door replacement",
+        "Installation and surrounding finishes"
+      ],
+      "es": [
+        "Sustitución de ventanas",
+        "Sustitución de puertas",
+        "Instalación y acabados contiguos"
+      ]
+    },
+    "image": "renovation.webp"
+  },
+  {
+    "id": "general-contracting",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "general-contracting",
+      "es": "contratacion-general"
+    },
+    "name": {
+      "en": "General contracting",
+      "es": "Contratista general"
+    },
+    "summary": {
+      "en": "Keep the construction work coordinated through one general contractor, with ACCP organizing the agreed scope, specialized trades, site supervision, and the decisions that require your attention.",
+      "es": "Coordine la obra con ACCP como contratista general, responsable de organizar el alcance acordado, los oficios especializados, la supervisión y las decisiones que requieren su atención."
+    },
+    "body": {
+      "en": "As your general contractor, ACCP coordinates the work described in the construction agreement. That includes organizing trades, scheduling their work, and supervising the construction alongside the inspections required by the project. We work with your design professionals and specialists where their input is needed. You can discuss decisions with the people managing the work, and we review proposed scope changes with you before approval so the construction follows a shared understanding.",
+      "es": "Como contratista general, ACCP coordina los trabajos descritos en el acuerdo de construcción. Esto incluye organizar los oficios, programar su intervención y supervisar la obra junto con las inspecciones que requiera el proyecto. Trabajamos con sus profesionales de diseño y especialistas cuando es necesaria su participación. Puede conversar sobre las decisiones con quienes gestionan los trabajos, y revisamos los cambios propuestos antes de su autorización para mantener un entendimiento común del alcance."
+    },
+    "includes": {
+      "en": [
+        "Trade coordination and scheduling",
+        "Construction supervision",
+        "Inspections and scope review"
+      ],
+      "es": [
+        "Coordinación y programación de oficios",
+        "Supervisión de construcción",
+        "Inspecciones y revisión de alcance"
+      ]
+    },
+    "image": "team.webp"
+  },
+  {
+    "id": "permitting",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "permitting-project-management",
+      "es": "permisos-gestion-proyecto"
+    },
+    "name": {
+      "en": "Permitting and project management",
+      "es": "Permisos y gestión del proyecto"
+    },
+    "summary": {
+      "en": "Coordinate the required permits and construction sequence with ACCP, working with your project professionals to understand the submissions, approvals, and decisions the property needs.",
+      "es": "Coordine los permisos necesarios y la secuencia de obra con ACCP, trabajando con los profesionales del proyecto para revisar documentos, aprobaciones y decisiones relacionadas con el inmueble."
+    },
+    "body": {
+      "en": "Permit requirements depend on the property, its intended use, and the proposed work. ACCP coordinates the construction-related submissions and approvals with the professionals responsible for the plans. We review the available information and discuss the decisions needed to move the project forward. Project management connects that preparation with the trade sequence and site work. The relevant authority reviews submissions, while the project team addresses questions and requirements that arise during the process.",
+      "es": "Los permisos dependen del inmueble, del uso previsto y de los trabajos propuestos. ACCP coordina los documentos y aprobaciones relacionados con la construcción junto con los profesionales responsables de los planos. Revisamos la información disponible y conversamos sobre las decisiones necesarias para avanzar. La gestión del proyecto conecta esa preparación con la secuencia de oficios y la obra. La autoridad correspondiente revisa las solicitudes, mientras el equipo atiende las preguntas y requisitos que surjan durante el proceso."
+    },
+    "includes": {
+      "en": [
+        "Permit and approval coordination",
+        "Plan and project information review",
+        "Construction sequence management"
+      ],
+      "es": [
+        "Coordinación de permisos y aprobaciones",
+        "Revisión de planos e información",
+        "Gestión de la secuencia de obra"
+      ]
+    },
+    "image": "construction.webp"
+  },
+  {
+    "id": "framing",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "framing-structural-work",
+      "es": "entramados-trabajos-estructurales"
+    },
+    "name": {
+      "en": "Framing and structural work",
+      "es": "Entramados y trabajos estructurales"
+    },
+    "summary": {
+      "en": "Coordinate wood or metal framing and structural construction with ACCP, following the engineered plans and the connections required for your new building, addition, or renovation.",
+      "es": "Coordine con ACCP los entramados de madera o metal y los trabajos estructurales según los planos de ingeniería para su obra nueva, ampliación o reforma."
+    },
+    "body": {
+      "en": "Structural work follows the design and requirements established by the project's engineers. ACCP coordinates the framing and construction included in the scope, whether it is part of a new building or changes to an existing property. We review connections and the sequence with the professionals involved, then organize the trades and related inspections. Wood or metal framing is selected through the project plans, with adjoining systems considered before the next construction stage.",
+      "es": "Los trabajos estructurales siguen el diseño y los requisitos establecidos por los ingenieros del proyecto. ACCP coordina los entramados y la construcción incluidos en el alcance, tanto en edificios nuevos como en modificaciones a inmuebles existentes. Revisamos las conexiones y la secuencia con los profesionales correspondientes, y organizamos los oficios y las inspecciones relacionadas. La elección de madera o metal responde a los planos, considerando las instalaciones contiguas antes de avanzar a la siguiente etapa."
+    },
+    "includes": {
+      "en": [
+        "Wood and metal framing",
+        "Construction from engineered plans",
+        "Structural and trade coordination"
+      ],
+      "es": [
+        "Entramados de madera y metal",
+        "Construcción según planos de ingeniería",
+        "Coordinación estructural y de oficios"
+      ]
+    },
+    "image": "construction.webp"
+  },
+  {
+    "id": "concrete",
+    "group": "shared",
+    "kind": "service",
+    "slug": {
+      "en": "foundation-concrete-work",
+      "es": "cimentaciones-concreto"
+    },
+    "name": {
+      "en": "Foundations and concrete work",
+      "es": "Cimentaciones y trabajos de concreto"
+    },
+    "summary": {
+      "en": "Include foundations, slabs, and concrete work in your construction scope, with ACCP coordinating the work around the site conditions and the requirements shown in your plans.",
+      "es": "Integre cimentaciones, losas y trabajos de concreto a su proyecto, con ACCP coordinando la ejecución según las condiciones del terreno y los requisitos de los planos."
+    },
+    "body": {
+      "en": "The project plans define the concrete elements and foundations the building requires. We review that scope with the appropriate professionals and coordinate the preparation and construction it involves. The work may include foundations, slabs, or pads as part of a new building, an addition, or a separately defined project. ACCP organizes the trades and the related inspections within the construction sequence, considering site access and the work that follows the concrete stage.",
+      "es": "Los planos definen los elementos de concreto y las cimentaciones que requiere el edificio. Revisamos ese alcance con los profesionales correspondientes y coordinamos la preparación y construcción necesarias. Los trabajos pueden incluir cimentaciones, losas o bases como parte de un edificio nuevo, una ampliación o un proyecto independiente. ACCP organiza los oficios y las inspecciones relacionadas dentro de la secuencia de obra, considerando los accesos al terreno y las tareas que siguen a esta etapa."
+    },
+    "includes": {
+      "en": [
+        "Foundations",
+        "Slabs and concrete pads",
+        "Preparation and construction coordination"
+      ],
+      "es": [
+        "Cimentaciones",
+        "Losas y bases de concreto",
+        "Coordinación de preparación y construcción"
+      ]
+    },
+    "image": "construction.webp"
+  }
+]

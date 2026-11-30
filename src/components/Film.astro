@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import { base } from '../lib/site.js';
+const { kind='commercial', lang='en' }=Astro.props;
+const t=(en,es)=>lang==='es'?es:en;
+const poster=kind==='commercial'?'commercial-poster.jpg':'residential-timelapse-poster.jpg';
+---
+<section class="film-section wrap" data-film>
+  <div class="section-intro"><h2>{t('From the first foundation.','Desde la primera cimentación.')}</h2><p>{t('A conceptual look at the construction journey, from an open site to a space ready for its next chapter.','Una mirada conceptual al proceso de construcción, desde un terreno abierto hasta un espacio listo para comenzar una nueva etapa.')}</p></div>
+  <div class="film-frame"><video muted loop playsinline preload="none" poster={`${base}assets/${poster}`} aria-label={t(`${kind==='commercial'?'Commercial building':'Home'} construction timelapse concept`, `Visualización del proceso de construcción ${kind==='commercial'?'comercial':'residencial'}`)}><source src={`${base}assets/${kind}-timelapse.mp4`} type="video/mp4"/></video><div class="film-controls"><span>{t('Construction concept film','Película conceptual de construcción')}</span><button class="film-toggle" type="button" data-video-toggle><span data-play-icon><Icon name="play" size={16}/></span><span data-pause-icon hidden><Icon name="pause" size={16}/></span><span data-video-label>{t('Play film','Reproducir')}</span></button></div></div>
+</section>

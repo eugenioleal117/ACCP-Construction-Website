@@ -1,0 +1,30 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { base, pageUrl } from '../lib/site.js';
+import '../styles/global.css';
+const { lang='en', page='home', title='ACCP Construction', description='', alternate=pageUrl('home',lang==='en'?'es':'en'), light=false, image='commercial-building.webp' }=Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://eugenioleal117.github.io').href;
+const other=lang==='en'?'es':'en';
+const schema={ '@context':'https://schema.org', '@type':'GeneralContractor', name:'ACCP Construction Corp.', telephone:'+1-239-413-7444', url:'https://www.accpconstruction.com', areaServed:['Cape Coral','Fort Myers','Southwest Florida'], knowsLanguage:['en','es'] };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <title>{title.includes('ACCP')?title:`${title} | ACCP Construction`}</title>
+    <meta name="description" content={description}/><meta name="robots" content="noindex, nofollow"/>
+    <meta name="theme-color" content={light?'#F4F1EA':'#0E2233'}/><meta name="color-scheme" content={light?'light':'dark light'}/>
+    <link rel="icon" href={`${base}assets/favicon.svg`} type="image/svg+xml"/>
+    {page!=='404' && <><link rel="canonical" href={canonical}/><link rel="alternate" hreflang={lang} href={canonical}/><link rel="alternate" hreflang={other} href={`https://eugenioleal117.github.io${alternate}`}/></>}
+    <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:image" content={`https://eugenioleal117.github.io${base}assets/${image}`}/>
+    <link rel="preload" href={`${base}assets/fonts/barlow-condensed.ttf`} as="font" type="font/ttf" crossorigin/>
+    <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+  </head>
+  <body data-lang={lang} data-page={page} data-base={base} class:list={[light?'theme-light':'theme-dark']}>
+    <Header lang={lang} page={page} light={light}/>
+    <main id="main"><slot/></main>
+    <Footer lang={lang} alternate={alternate}/>
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>
